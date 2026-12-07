@@ -4,7 +4,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
 const store = { // privatus režimas gali drausti saugyklą
   get: k => { try { return sessionStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* sąrašas tiesiog neišliks */ } },
@@ -20,101 +19,71 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('.top')) setMenu(false); });
 
-/* ---------- Sakinio rinkiklis ---------- */
-const hero = $('[data-selector]');
-if (hero) {
-  const words = { place: $('[data-word=place]', hero), fault: $('[data-word=fault]', hero) };
-  const photo = $('[data-photo]', hero);
-  const radios = name => $$(`input[name=${name}]`, hero);
+/* ---------- Viršaus skambučio nuoroda telefone pasirodo tik nuslinkus nuo hero mygtuko ---------- */
+const quiet = $('.top-call.quiet');
+if (quiet) new IntersectionObserver(([e]) => quiet.classList.toggle('quiet', e.isIntersecting)).observe($('.hero .btn'));
+
+/* ---------- Diagnostika: problema → vieta → ką daryti ---------- */
+const diag = $('[data-diag]');
+if (diag) {
+  const panels = $$('[data-panel]', diag), trail = $$('.trail li', diag);
   const params = new URLSearchParams(location.search);
-  const state = { fault: 'bega', place: 'virtuveje' };
-  const radioValue = name => radios(name).find(r => r.checked)?.value;
+  const state = { fault: faultById(params.get('gedimas')), place: null };
+  if (state.fault?.places.includes(params.get('vieta'))) state.place = params.get('vieta');
 
-  // Žodis persirita savo eilutėje; kitas žodis pasislenka į naują vietą.
-  const roll = (box, next) => {
-    const old = box.lastElementChild;
-    if (old.textContent === next) return;
-    $$('.out', box).forEach(n => n.remove());
-    const fresh = document.createElement('span');
-    fresh.textContent = next;
-    if (calm.matches) return old.replaceWith(fresh);
-    old.classList.add('out');
-    old.setAttribute('aria-hidden', 'true');
-    box.append(fresh);
-    old.animate([{ transform: 'none' }, { transform: 'translateY(-125%)' }], { duration: 420, easing: INOUT, fill: 'forwards' }).finished.then(() => old.remove(), () => {});
-    fresh.animate([{ transform: 'translateY(125%)' }, { transform: 'none' }], { duration: 420, easing: INOUT });
-  };
-  const setSentence = (f, p) => {
-    if (words.place.lastElementChild.textContent === places[p].label && words.fault.lastElementChild.textContent === f.phrase) return; // nematuojame be reikalo
-    const was = words.fault.getBoundingClientRect();
-    roll(words.place, places[p].label);
-    const is = words.fault.getBoundingClientRect();
-    if (!calm.matches && (was.left !== is.left || was.top !== is.top)) {
-      words.fault.animate([{ transform: `translate(${was.left - is.left}px, ${was.top - is.top}px)` }, { transform: 'none' }], { duration: 420, easing: INOUT });
-    }
-    roll(words.fault, f.phrase);
-  };
+  const answer = (f, p) => {
+    const level = levels[f.level], q = `?gedimas=${f.id}&vieta=${p}`;
+    $('[data-testid=sentence]', diag).textContent = sentence(f, p);
+    $('[data-verdict]', diag).textContent = `${level.verdict}.`;
+    $('[data-note]', diag).textContent = level.note;
+    $('[data-steps]', diag).replaceChildren(...[f.first[p], ...f.steps].map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    $('[data-avoid]', diag).textContent = f.avoid;
+    $$('[data-photo]', diag).forEach(n => { n.hidden = n.dataset.photo !== p; });
 
-  let photoTurn = 0;
-  const setPhoto = async p => {
-    const turn = ++photoTurn, { photo: name, alt } = places[p];
-    const next = photo.lastElementChild.cloneNode(true);
-    const swap = s => s.replace(/img\/[a-z]+-/g, `img/${name}-`);
-    const img = $('img', next);
-    // Lėtame įrenginyje decode() gali užtrukti: atsisiuntus laukiame jo ne ilgiau kaip 400 ms.
-    const loaded = new Promise(done => img.addEventListener('load', () => setTimeout(done, 400), { once: true }));
-    $$('source, img', next).forEach(n => { n.srcset = swap(n.srcset); });
-    img.src = swap(img.getAttribute('src'));
-    img.alt = alt;
-    await Promise.race([img.decode().catch(() => {}), loaded]);
-    if (turn !== photoTurn) return; // jau pasirinkta kita vieta
-    const below = [...photo.children];
-    next.style.animation = 'none';
-    photo.append(next);
-    if (!calm.matches) await next.animate([{ clipPath: 'circle(0 at 0 100%)' }, { clipPath: 'circle(150% at 0 100%)' }], { duration: 700, easing: INOUT }).finished.catch(() => {});
-    below.forEach(n => n.remove());
-  };
-
-  const render = (first = false) => {
-    const f = faultById(state.fault);
-    if (!f.places.includes(state.place)) state.place = f.places[0];
-    const p = state.place, level = levels[f.level], q = `?gedimas=${f.id}&vieta=${p}`;
-
-    radios('gedimas').forEach(r => { r.checked = r.value === f.id; });
-    radios('vieta').forEach(r => { r.checked = r.value === p; r.closest('.opt').hidden = !f.places.includes(r.value); });
-    hero.dataset.level = f.level;
-    setSentence(f, p);
-    if (!$(`img[src*="${places[p].photo}-"]`, photo.lastElementChild)) setPhoto(p); else photoTurn++;
-
-    $('[data-step]', hero).textContent = f.first[p];
-    $('[data-avoid]', hero).textContent = f.avoid;
-
-    const call = { href: `tel:${hero.dataset.tel}`, text: `Skambinti ${hero.dataset.phone}` };
+    const call = { href: `tel:${diag.dataset.tel}`, text: 'Skambinti meistrui' };
     const write = { href: `gedimai.html${q}#forma`, text: 'Palikti užklausą' };
     const [main, more] = {
       skubu: [call, write],
       palauks: [write, call],
       planas: [{ href: `irengimas.html#${planAnchor[p]}`, text: 'Žymėti darbus' }, call],
     }[f.level];
-    for (const [sel, a] of [['[data-main]', main], ['[data-more]', more]]) { const el = $(sel, hero); el.href = a.href; el.textContent = a.text; }
-
-    if (first) return;
-    if (!calm.matches) $('[data-swap]', hero).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: OUT });
-    $('[data-status]', hero).textContent = `${sentence(f, p)}. ${level.verdict}.`;
-    history.replaceState(null, '', q + location.hash);
+    for (const [sel, a] of [['[data-main]', main], ['[data-more]', more]]) { const el = $(sel, diag); el.href = a.href; el.textContent = a.text; }
   };
 
-  radios('gedimas').forEach(r => r.addEventListener('change', () => { state.fault = r.value; render(); }));
-  radios('vieta').forEach(r => r.addEventListener('change', () => { state.place = r.value; render(); }));
+  const show = (user, back = false) => {
+    const { fault: f, place: p } = state, step = !f ? 1 : !p ? 2 : 3;
+    diag.dataset.step = step;
+    trail.forEach((li, i) => (i + 1 === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+    if (f) {
+      $('[data-testid=where]', diag).textContent = f.level === 'planas' ? 'Kur planuojate darbus?' : `Kur ${f.phrase}?`;
+      $$('[data-place]', diag).forEach(b => { b.parentElement.hidden = !f.places.includes(b.dataset.place); });
+    }
+    if (step === 3) answer(f, p);
+    panels.forEach(n => { n.hidden = +n.dataset.panel !== step; });
+    if (!user) return;
 
-  // Būsena iš nuorodos arba iš to, ką naršyklė atkūrė grįžus atgal.
-  const pick = (v, ok, fallback) => (ok(v) ? v : fallback);
-  state.fault = pick(params.get('gedimas'), v => !!faultById(v), state.fault);
-  state.place = pick(params.get('vieta'), v => v in places, state.place);
-  render(true);
-  addEventListener('pageshow', e => {
-    if (!e.persisted && (radioValue('gedimas') !== state.fault || radioValue('vieta') !== state.place)) render(true);
+    const q = new URLSearchParams(location.search);
+    q.delete('gedimas'); q.delete('vieta');
+    if (f) q.set('gedimas', f.id);
+    if (p) q.set('vieta', p);
+    history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}${location.hash}`);
+
+    // Fokusas – ant naujo žingsnio antraštės, kad jį perskaitytų ir ekrano skaitytuvas.
+    const panel = panels[step - 1], top = diag.getBoundingClientRect().top;
+    $('h3', panel).focus({ preventScroll: true });
+    if (top < 0) diag.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
+    if (!calm.matches) panel.animate([{ opacity: 0, transform: `translateY(${back ? -14 : 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT });
+  };
+
+  diag.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.fault) { state.fault = faultById(b.dataset.fault); state.place = null; show(true); }
+    else if (b.dataset.place) { state.place = b.dataset.place; show(true); }
+    else if ('restart' in b.dataset) { state.fault = state.place = null; show(true, true); }
+    else if ('back' in b.dataset) { if (state.place) state.place = null; else state.fault = null; show(true, true); }
   });
+  show(false);
 }
 
 /* ---------- Gedimų puslapio rodyklė ---------- */

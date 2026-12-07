@@ -1,6 +1,6 @@
 import { company as c } from './company.mjs';
 import { pic, callBtn, chat, demo } from './layout.mjs';
-import { faults, places, levels } from '../v2/js/faults.js';
+import { faults, places } from '../v2/js/faults.js';
 import { works } from './works.mjs';
 import { services } from './services.mjs';
 
@@ -34,79 +34,90 @@ const result = `
         <p class="sr" role="status" data-copied></p>
       </div>`;
 
+// Įrengimo sritys: naudoja pradžia ir įrengimo puslapis.
+const rooms = [
+  { id: 'vonia', title: 'Vonia ir tualetas', photo: 'vonia', alt: 'Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu', text: 'Vamzdžių vietas reikia žinoti prieš klijuojant plyteles, todėl kreipkitės dar iki apdailos.', works: ['Praustuvas ir maišytuvas', 'Pastatomas klozetas', 'Pakabinamas klozetas su rėmu', 'Dušo kabina ar padėklas', 'Vonia', 'Gyvatukas', 'Skalbimo mašinos prijungimas'] },
+  { id: 'virtuve', title: 'Virtuvė', photo: 'plautuve', alt: 'Balta plautuvė ir chromuotas maišytuvas ant medinio stalviršio', text: 'Pasakykite, kur stovės plautuvė ir indaplovė. Jei jos keičia vietą, gali tekti pailginti vandens ir nuotekų vamzdžius.', works: ['Plautuvė ir maišytuvas', 'Indaplovės prijungimas', 'Vandens filtras'] },
+  { id: 'sildymas', title: 'Šildymas ir karštas vanduo', photo: 'radiatorius', alt: 'Baltas sekcijinis radiatorius prie žalios sienos', text: 'Daugiabučio šildymo sistemos pakeitimus reikia derinti su namo administratoriumi ar bendrija.', works: ['Radiatorių keitimas', 'Grindinis šildymas', 'Katilo prijungimas', 'Vandens šildytuvas', 'Sistemos praplovimas ir balansavimas'] },
+  { id: 'vamzdynas', title: 'Vamzdynai', photo: 'vamzdziai', alt: 'Variniai vamzdžiai atidengtoje medinėje sienoje', text: 'Senus metalinius vamzdžius patogiausia keisti per remontą, kol sienos atidengtos.', works: ['Senų vamzdžių keitimas', 'Vandens įvadas ir skaitiklio mazgas', 'Kanalizacijos vamzdynas', 'Filtrai ir slėgio reduktorius'] },
+];
+
 /* ---------- Pradžia ---------- */
-const f0 = faults[0], p0 = 'virtuveje';
 const home = `
-    <div class="hero" data-level="${f0.level}" data-selector data-tel="${c.phoneHref}" data-phone="${c.phone}">
-      <div class="hero-ask">
-        <h1>Kas nutiko namuose?</h1>
-        <p class="lead">Santechnikas butams, namams ir patalpoms. <span class="nb">${c.area}${demo}</span> <span class="nb">${c.hours}${demo}</span></p>
-        <form data-testid="selector">
-          <fieldset>
-            <legend class="sr">Kas nutiko</legend>
-            <div class="opts what">
-              ${faults.map(f => radio('gedimas', f.id, f.option, f === f0, f.level === 'planas' ? ' later' : '')).join('\n              ')}
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend class="sr">Kurioje vietoje</legend>
-            <div class="opts small where-opts">
-              ${Object.entries(places).map(([id, p]) => radio('vieta', id, p.short || p.label, id === p0)).join('\n              ')}
-            </div>
-          </fieldset>
-        </form>
+    <section class="hero">
+      <div class="hero-photo">${pic('virtuve', 'Varinis maišytuvas virs baltos virtuvės plautuvės', '(min-width: 900px) 58vw, 100vw', { eager: true })}</div>
+      <div class="hero-text">
+        <h1>Taisome ir įrengiame santechniką Vilniuje</h1>
+        <p class="lead">Šaliname nuotėkius ir užsikimšimus, montuojame prietaisus, keičiame vamzdžius butuose, namuose ir patalpose.</p>
+        ${callBtn('primary-cta')}
       </div>
-      <div class="hero-photo" data-photo data-animate>${pic(places[p0].photo, places[p0].alt, '(min-width: 900px) 42vw, 100vw', { eager: true })}</div>
-      <section class="sheet" data-testid="answer" data-animate aria-labelledby="sakinys">
-        <h2 class="sentence" id="sakinys" data-testid="sentence"><span class="roll" data-word="place"><span>${places[p0].label}</span></span> <span class="roll" data-word="fault"><span>${f0.phrase}</span></span></h2>
-        <div class="sheet-do">
-          <div data-swap>
-            <p class="step" data-step>${f0.first[p0]}</p>
-            <p class="avoid" data-avoid>${f0.avoid}</p>
-          </div>
-          <div class="row">
-            <a class="btn" data-testid="answer-main" data-main href="tel:${c.phoneHref}">Skambinti ${c.phone}</a>
-            <a class="link" data-testid="answer-more" data-more href="gedimai.html?gedimas=${f0.id}&amp;vieta=${p0}#forma">Palikti užklausą</a>
-          </div>
+    </section>
+
+    <section class="diag" id="diagnostika" data-diag data-step="1" data-tel="${c.phoneHref}" data-testid="diag" aria-labelledby="diag-h">
+      <div class="diag-side">
+        <h2 id="diag-h">Kas nutiko namuose?</h2>
+        <ol class="trail" data-testid="trail">
+          <li aria-current="step">Problema</li>
+          <li>Vieta</li>
+          <li>Ką daryti</li>
+        </ol>
+      </div>
+      <div class="diag-main">
+        <div class="step" data-panel="1">
+          <h3 tabindex="-1">Pasirinkite problemą</h3>
+          <ul class="picks">
+            ${faults.map(f => `<li${f.level === 'planas' ? ' class="apart"' : ''}><button type="button" data-fault="${f.id}">${f.title}</button></li>`).join('\n            ')}
+          </ul>
         </div>
-        <p class="sr" role="status" data-status></p>
-      </section>
-      <noscript><p class="noscript">Patarimus visiems gedimams rasite puslapyje <a href="gedimai.html">Gedimai</a>.</p></noscript>
-    </div>
-
-    <section class="works-home" data-testid="works-home">
-      <div class="wh-text">
-        <h2>Darbų pavyzdžiai${demo}</h2>
-        <p>Kas buvo, ką padarėme ir kaip atrodo dabar.</p>
-        <a class="link" href="darbai.html">Visi darbų pavyzdžiai</a>
+        <div class="step" data-panel="2" hidden>
+          <h3 tabindex="-1" data-testid="where"></h3>
+          <ul class="picks">
+            ${Object.entries(places).map(([id, p]) => `<li><button type="button" data-place="${id}">${p.label}</button></li>`).join('\n            ')}
+          </ul>
+          <button class="link back" type="button" data-back>Atgal</button>
+        </div>
+        <div class="step" data-panel="3" data-testid="answer" hidden>
+          <div class="answer-text">
+            <h3 tabindex="-1" data-testid="sentence"></h3>
+            <p class="verdict"><strong data-verdict></strong> <span data-note></span></p>
+            <ul class="todo" data-steps></ul>
+            <p class="avoid" data-avoid></p>
+            <div class="row"><a class="btn" data-testid="answer-main" data-main href="tel:${c.phoneHref}">Skambinti meistrui</a><a class="link" data-testid="answer-more" data-more href="gedimai.html#forma">Palikti užklausą</a></div>
+            <div class="row back"><button class="link" type="button" data-back>Atgal</button><button class="link" type="button" data-restart>Pradėti iš naujo</button></div>
+          </div>
+          <div class="answer-photo" aria-hidden="true">${Object.entries(places).map(([id, p]) => `<div data-photo="${id}" hidden>${pic(p.photo, '', '30vw')}</div>`).join('')}</div>
+        </div>
+        <noscript><p>Patarimus visiems gedimams rasite puslapyje <a href="gedimai.html">Gedimai</a>.</p></noscript>
       </div>
-      ${works.slice(0, 3).map((w, i) => `<a class="wh wh-${i + 1}" href="darbai.html#${w.photo}"><span class="elbow">${pic(w.photo, w.alt, i ? '(min-width: 900px) 30vw, 60vw' : '(min-width: 900px) 48vw, 88vw')}</span><span class="cap">${w.title}</span><span class="wh-did">${w.did}</span></a>`).join('\n      ')}
     </section>
 
-    <section class="who">
-      <h2>Kas pas jus atvyks</h2>
+    <section class="build">
+      <div class="build-text">
+        <h2>Įrengiame naują santechniką</h2>
+        <p>Statote ar remontuojate? Susižymėkite darbus, ir gausite pasiūlymą pagal tikslų sąrašą.</p>
+        <ul>
+          ${rooms.map(r => `<li><a href="irengimas.html#${r.id}">${r.title}</a></li>`).join('\n          ')}
+        </ul>
+        <a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a>
+      </div>
+      <div class="build-photo">${pic('vonia', 'Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu', '(min-width: 900px) 50vw, 100vw')}</div>
+    </section>
+
+    <section class="cases" data-testid="works-home">
+      <div class="cases-head"><h2>Darbų pavyzdžiai${demo}</h2><a class="link" href="darbai.html">Visi darbų pavyzdžiai</a></div>
+      ${works.slice(0, 3).map((w, i) => `<a class="case case-${i + 1}" href="darbai.html#${w.photo}">
+        <span class="elbow">${pic(w.photo, w.alt, i ? '(min-width: 900px) 34vw, 70vw' : '(min-width: 900px) 58vw, 100vw')}</span>
+        <span class="case-text"><strong>${w.title}</strong>${i ? `<span>${w.place}</span>` : `<span>${w.was}</span><span>${w.did}</span>`}</span>
+      </a>`).join('\n      ')}
+    </section>
+
+    <section class="trust">
+      <h2>Kainą sužinote prieš darbus</h2>
       <div>
-        <p class="who-say">Esu ${c.master.name}${demo}, santechniku dirbu nuo ${c.master.since}${demo} Prieš darbą pasakau kainą, po darbo parodau, ką pakeičiau.</p>
-        <dl>
-          <div><dt>Garantija darbams</dt><dd>${c.warranty}${demo}</dd></div>
-          <div><dt>Dokumentai</dt><dd>Sąskaita ir atliktų darbų sąrašas${demo}</dd></div>
-        </dl>
-        <a class="link" href="apie.html">Garantija ir dažni klausimai</a>
+        <p>Jei atidarius sieną paaiškėja, kad reikia daugiau, sustojame ir pasitariame. Baigę parodome, ką pakeitėme, ir kartu patikriname, ar sausa.</p>
+        <div class="row"><a class="link" href="kaina.html">Kainos</a><a class="link" href="apie.html">Apie mus ir dažni klausimai</a></div>
       </div>
-    </section>
-
-    <div class="home-end">
-      <section>
-        <h2>Ne gedimas, o nauja vonia?</h2>
-        <p>Susižymėkite, ką norite įrengti, ir gausite pasiūlymą pagal tikslų darbų sąrašą.</p>
-        <div class="row"><a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a><a class="link" href="paslaugos.html">Visos paslaugos</a></div>
-      </section>
-      <section>
-        <h2>Kainą sutariame prieš pradėdami</h2>
-        <p>Pamatę nuotraukas ar vietą, įvardijame darbus, medžiagas ir kainą. Jei paaiškėja, kad reikia daugiau, pirma pasitariame.</p>
-        <a class="link" href="kaina.html">Kainos ir nuo ko jos priklauso</a>
-      </section>
-    </div>`;
+    </section>`;
 
 /* ---------- Darbai ---------- */
 const darbai = `
@@ -179,12 +190,6 @@ const gedimai = `
     </section>`;
 
 /* ---------- Įrengimas ---------- */
-const rooms = [
-  { id: 'vonia', title: 'Vonia ir tualetas', photo: 'vonia', alt: 'Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu', text: 'Vamzdžių vietas reikia žinoti prieš klijuojant plyteles, todėl kreipkitės dar iki apdailos.', works: ['Praustuvas ir maišytuvas', 'Pastatomas klozetas', 'Pakabinamas klozetas su rėmu', 'Dušo kabina ar padėklas', 'Vonia', 'Gyvatukas', 'Skalbimo mašinos prijungimas'] },
-  { id: 'virtuve', title: 'Virtuvė', photo: 'plautuve', alt: 'Balta plautuvė ir chromuotas maišytuvas ant medinio stalviršio', text: 'Pasakykite, kur stovės plautuvė ir indaplovė. Jei jos keičia vietą, gali tekti pailginti vandens ir nuotekų vamzdžius.', works: ['Plautuvė ir maišytuvas', 'Indaplovės prijungimas', 'Vandens filtras'] },
-  { id: 'sildymas', title: 'Šildymas ir karštas vanduo', photo: 'radiatorius', alt: 'Baltas sekcijinis radiatorius prie žalios sienos', text: 'Daugiabučio šildymo sistemos pakeitimus reikia derinti su namo administratoriumi ar bendrija.', works: ['Radiatorių keitimas', 'Grindinis šildymas', 'Katilo prijungimas', 'Vandens šildytuvas', 'Sistemos praplovimas ir balansavimas'] },
-  { id: 'vamzdynas', title: 'Vamzdynai', photo: 'vamzdziai', alt: 'Variniai vamzdžiai atidengtoje medinėje sienoje', text: 'Senus metalinius vamzdžius patogiausia keisti per remontą, kol sienos atidengtos.', works: ['Senų vamzdžių keitimas', 'Vandens įvadas ir skaitiklio mazgas', 'Kanalizacijos vamzdynas', 'Filtrai ir slėgio reduktorius'] },
-];
 const irengimas = `
     <div class="plan-head">
       <h1>Ką norite įrengti?</h1>
@@ -378,7 +383,7 @@ const ld = `
 
 const brand = ' | Santechnikos meistrai';
 export const pages = [
-  { file: 'index.html', title: 'Santechnikas Vilniuje: gedimai ir įrengimas', description: 'Bėga vanduo, užsikimšo ar nešyla? Pasirinkite, kas nutiko, ir sužinokite, ką daryti dabar ir ar skambinti santechnikui.', body: home, ld },
+  { file: 'index.html', title: 'Santechnikas Vilniuje: gedimai ir įrengimas', description: 'Bėga vanduo, užsikimšo ar nešyla? Pasirinkite, kas nutiko, ir sužinokite, ką daryti dabar ir ar skambinti santechnikui.', body: home, ld, home: true },
   { file: 'paslaugos.html', title: 'Santechnikos paslaugos Vilniuje' + brand, description: 'Nuotėkių šalinimas, kanalizacijos atkimšimas, prietaisų montavimas, šildymo, vandens šildytuvų ir vamzdynų darbai Vilniuje.', body: paslaugos },
   ...services.map(s => ({ file: s.file, title: `${s.title} Vilniuje` + brand, description: s.description, body: service(s), ogImage: `${s.photo}-1200.webp` })),
   { file: 'apie.html', title: 'Apie mus, garantija ir klausimai' + brand, description: 'Kas atvyks, kokia garantija darbams, kokius dokumentus gausite ir atsakymai į dažnus klausimus apie santechniko darbus.', body: apie },

@@ -12,7 +12,7 @@ export function pic(name, alt, sizes, { eager = false } = {}) {
 }
 
 export const callBtn = (testid = '') =>
-  `<a class="btn" href="tel:${c.phoneHref}"${testid ? ` data-testid="${testid}"` : ''}>Skambinti <span class="num">${c.phone}</span></a>`;
+  `<a class="btn" href="tel:${c.phoneHref}"${testid ? ` data-testid="${testid}"` : ''}>Skambinti meistrui</a>`;
 
 export const chat = [
   c.whatsapp && `<a class="link" href="https://wa.me/${c.whatsapp}" rel="noopener">Rašyti per „WhatsApp“</a>`,
@@ -29,7 +29,7 @@ const nav = [
   ['kontaktai.html', 'Kontaktai'],
 ];
 
-export function page({ file, title, description, body, v, noindex = false, ogImage = 'virtuve-1200.webp', ld = '' }) {
+export function page({ file, title, description, body, v, noindex = false, home = false, ogImage = 'virtuve-1200.webp', ld = '' }) {
   const url = c.siteUrl + (file === 'index.html' ? '' : file);
   // 404 rodomas bet kuriame gylyje, todėl jam reikia pastovaus pagrindo.
   const base = file === '404.html' ? `\n  <base href="${new URL(c.siteUrl).pathname}">` : '';
@@ -61,7 +61,7 @@ export function page({ file, title, description, body, v, noindex = false, ogIma
     <nav id="meniu" data-testid="nav-menu" aria-label="Pagrindinis">
       ${nav.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('\n      ')}
     </nav>
-    <a class="top-call" href="tel:${c.phoneHref}">Skambinti</a>
+    <a class="top-call${home ? ' quiet' : ''}" href="tel:${c.phoneHref}"><span class="tc-short">Skambinti</span><span class="tc-num num">${c.phone}</span></a>
     <button class="toggle" type="button" data-testid="nav-toggle" aria-expanded="false" aria-controls="meniu">Meniu</button>
   </header>
   <main id="turinys">

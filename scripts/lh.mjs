@@ -17,6 +17,7 @@ mkdirSync('.qa', { recursive: true });
 const MIN = { performance: 85, accessibility: 90, 'best-practices': 90, seo: 90,
   ...(existsSync('qa.config.json') ? JSON.parse(readFileSync('qa.config.json', 'utf8')).lighthouseMin : {}) };
 
+const RUNS = (existsSync('qa.config.json') && JSON.parse(readFileSync('qa.config.json', 'utf8')).lighthouseRuns) || 1;
 let failed = 0;
 let chrome;
 try {
@@ -30,7 +31,12 @@ try {
   for (const url of urls) {
     try {
       const flags = { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] };
-      const res = await lighthouse(url, flags, desktop ? desktopConfig : undefined);
+      // qa.config.json "lighthouseRuns": the run with the median performance score counts (one run is noisy on a busy PC).
+      const all = [];
+      for (let i = 0; i < RUNS; i++) all.push(await lighthouse(url, flags, desktop ? desktopConfig : undefined));
+      const perf = r => r?.lhr?.categories?.performance?.score ?? -1;
+      const res = all.sort((a, b) => perf(a) - perf(b))[Math.floor((all.length - 1) / 2)];
+      if (RUNS > 1) console.log(`performance runs: ${all.map(r => Math.round(perf(r) * 100)).join(', ')} (median used)`);
       const lhr = res?.lhr;
       if (!lhr) throw new Error('no result');
       const name = (new URL(url).pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home') + (desktop ? '-desktop' : '');

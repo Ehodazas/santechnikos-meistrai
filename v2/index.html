@@ -16,8 +16,8 @@
   <meta property="og:url" content="https://ehodazas.github.io/santechnikos-meistrai/v2/">
   <meta property="og:image" content="https://ehodazas.github.io/santechnikos-meistrai/v2/img/virtuve-1200.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=a42eda97">
-  <script type="module" src="js/main.js?v=a42eda97"></script>
+  <link rel="stylesheet" href="css/site.css?v=086f48b0">
+  <script type="module" src="js/main.js?v=086f48b0"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"Santechnikos meistrai","url":"https://ehodazas.github.io/santechnikos-meistrai/v2/","areaServed":"Vilnius ir Vilniaus r.","image":"https://ehodazas.github.io/santechnikos-meistrai/v2/img/virtuve-1200.webp"}</script>
 </head>
 <body>
@@ -33,92 +33,105 @@
       <a href="apie.html">Apie mus</a>
       <a href="kontaktai.html">Kontaktai</a>
     </nav>
-    <a class="top-call" href="tel:+37060000000">Skambinti</a>
+    <a class="top-call quiet" href="tel:+37060000000"><span class="tc-short">Skambinti</span><span class="tc-num num">+370 600 00000</span></a>
     <button class="toggle" type="button" data-testid="nav-toggle" aria-expanded="false" aria-controls="meniu">Meniu</button>
   </header>
   <main id="turinys">
 
-    <div class="hero" data-level="skubu" data-selector data-tel="+37060000000" data-phone="+370 600 00000">
-      <div class="hero-ask">
-        <h1>Kas nutiko namuose?</h1>
-        <p class="lead">Santechnikas butams, namams ir patalpoms. <span class="nb">Vilnius ir Vilniaus r. <span class="demo">[DEMO]</span></span> <span class="nb">I–V 8–18 val. <span class="demo">[DEMO]</span></span></p>
-        <form data-testid="selector">
-          <fieldset>
-            <legend class="sr">Kas nutiko</legend>
-            <div class="opts what">
-              <label class="opt"><input type="radio" name="gedimas" value="bega" checked><span>Bėga vanduo</span></label>
-              <label class="opt"><input type="radio" name="gedimas" value="uzsikimso"><span>Užsikimšo</span></label>
-              <label class="opt"><input type="radio" name="gedimas" value="nesyla"><span>Nešyla</span></label>
-              <label class="opt"><input type="radio" name="gedimas" value="kvapas"><span>Drėgmė, kvapas</span></label>
-              <label class="opt"><input type="radio" name="gedimas" value="srove"><span>Silpna srovė</span></label>
-              <label class="opt later"><input type="radio" name="gedimas" value="irengimas"><span>Noriu įrengti</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend class="sr">Kurioje vietoje</legend>
-            <div class="opts small where-opts">
-              <label class="opt"><input type="radio" name="vieta" value="virtuveje" checked><span>Virtuvėje</span></label>
-              <label class="opt"><input type="radio" name="vieta" value="vonioje"><span>Vonioje</span></label>
-              <label class="opt"><input type="radio" name="vieta" value="tualete"><span>Tualete</span></label>
-              <label class="opt"><input type="radio" name="vieta" value="kambaryje"><span>Kambaryje</span></label>
-              <label class="opt"><input type="radio" name="vieta" value="kitur"><span>Kitur</span></label>
-            </div>
-          </fieldset>
-        </form>
+    <section class="hero">
+      <div class="hero-photo"><picture><source type="image/avif" srcset="img/virtuve-480.avif 480w, img/virtuve-800.avif 800w, img/virtuve-1200.avif 1200w" sizes="(min-width: 900px) 58vw, 100vw"><img src="img/virtuve-800.webp" srcset="img/virtuve-480.webp 480w, img/virtuve-800.webp 800w, img/virtuve-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="2000" height="3000" alt="Varinis maišytuvas virs baltos virtuvės plautuvės" fetchpriority="high"></picture></div>
+      <div class="hero-text">
+        <h1>Taisome ir įrengiame santechniką Vilniuje</h1>
+        <p class="lead">Šaliname nuotėkius ir užsikimšimus, montuojame prietaisus, keičiame vamzdžius butuose, namuose ir patalpose.</p>
+        <a class="btn" href="tel:+37060000000" data-testid="primary-cta">Skambinti meistrui</a>
       </div>
-      <div class="hero-photo" data-photo data-animate><picture><source type="image/avif" srcset="img/virtuve-480.avif 480w, img/virtuve-800.avif 800w, img/virtuve-1200.avif 1200w" sizes="(min-width: 900px) 42vw, 100vw"><img src="img/virtuve-800.webp" srcset="img/virtuve-480.webp 480w, img/virtuve-800.webp 800w, img/virtuve-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw" width="2000" height="3000" alt="Varinis maišytuvas virs baltos virtuvės plautuvės" fetchpriority="high"></picture></div>
-      <section class="sheet" data-testid="answer" data-animate aria-labelledby="sakinys">
-        <h2 class="sentence" id="sakinys" data-testid="sentence"><span class="roll" data-word="place"><span>Virtuvėje</span></span> <span class="roll" data-word="fault"><span>bėga vanduo</span></span></h2>
-        <div class="sheet-do">
-          <div data-swap>
-            <p class="step" data-step>Užsukite ventilius spintelėje po plautuve. Jei nepadeda, užsukite buto ar namo įvado sklendę.</p>
-            <p class="avoid" data-avoid>Neveržkite surūdijusios jungties jėga: ji gali nutrūkti.</p>
-          </div>
-          <div class="row">
-            <a class="btn" data-testid="answer-main" data-main href="tel:+37060000000">Skambinti +370 600 00000</a>
-            <a class="link" data-testid="answer-more" data-more href="gedimai.html?gedimas=bega&amp;vieta=virtuveje#forma">Palikti užklausą</a>
-          </div>
+    </section>
+
+    <section class="diag" id="diagnostika" data-diag data-step="1" data-tel="+37060000000" data-testid="diag" aria-labelledby="diag-h">
+      <div class="diag-side">
+        <h2 id="diag-h">Kas nutiko namuose?</h2>
+        <ol class="trail" data-testid="trail">
+          <li aria-current="step">Problema</li>
+          <li>Vieta</li>
+          <li>Ką daryti</li>
+        </ol>
+      </div>
+      <div class="diag-main">
+        <div class="step" data-panel="1">
+          <h3 tabindex="-1">Pasirinkite problemą</h3>
+          <ul class="picks">
+            <li><button type="button" data-fault="bega">Bėga vanduo</button></li>
+            <li><button type="button" data-fault="uzsikimso">Užsikimšo kanalizacija</button></li>
+            <li><button type="button" data-fault="nesyla">Nešyla radiatorius</button></li>
+            <li><button type="button" data-fault="kvapas">Drėgmė ar kvapas</button></li>
+            <li><button type="button" data-fault="srove">Silpna vandens srovė</button></li>
+            <li class="apart"><button type="button" data-fault="irengimas">Planuoju įrengimą</button></li>
+          </ul>
         </div>
-        <p class="sr" role="status" data-status></p>
-      </section>
-      <noscript><p class="noscript">Patarimus visiems gedimams rasite puslapyje <a href="gedimai.html">Gedimai</a>.</p></noscript>
-    </div>
-
-    <section class="works-home" data-testid="works-home">
-      <div class="wh-text">
-        <h2>Darbų pavyzdžiai <span class="demo">[DEMO]</span></h2>
-        <p>Kas buvo, ką padarėme ir kaip atrodo dabar.</p>
-        <a class="link" href="darbai.html">Visi darbų pavyzdžiai</a>
+        <div class="step" data-panel="2" hidden>
+          <h3 tabindex="-1" data-testid="where"></h3>
+          <ul class="picks">
+            <li><button type="button" data-place="virtuveje">Virtuvėje</button></li>
+            <li><button type="button" data-place="vonioje">Vonioje</button></li>
+            <li><button type="button" data-place="tualete">Tualete</button></li>
+            <li><button type="button" data-place="kambaryje">Kambaryje</button></li>
+            <li><button type="button" data-place="kitur">Kitur namuose</button></li>
+          </ul>
+          <button class="link back" type="button" data-back>Atgal</button>
+        </div>
+        <div class="step" data-panel="3" data-testid="answer" hidden>
+          <div class="answer-text">
+            <h3 tabindex="-1" data-testid="sentence"></h3>
+            <p class="verdict"><strong data-verdict></strong> <span data-note></span></p>
+            <ul class="todo" data-steps></ul>
+            <p class="avoid" data-avoid></p>
+            <div class="row"><a class="btn" data-testid="answer-main" data-main href="tel:+37060000000">Skambinti meistrui</a><a class="link" data-testid="answer-more" data-more href="gedimai.html#forma">Palikti užklausą</a></div>
+            <div class="row back"><button class="link" type="button" data-back>Atgal</button><button class="link" type="button" data-restart>Pradėti iš naujo</button></div>
+          </div>
+          <div class="answer-photo" aria-hidden="true"><div data-photo="virtuveje" hidden><picture><source type="image/avif" srcset="img/virtuve-480.avif 480w, img/virtuve-800.avif 800w, img/virtuve-1200.avif 1200w" sizes="30vw"><img src="img/virtuve-800.webp" srcset="img/virtuve-480.webp 480w, img/virtuve-800.webp 800w, img/virtuve-1200.webp 1200w" sizes="30vw" width="2000" height="3000" alt="" loading="lazy" decoding="async"></picture></div><div data-photo="vonioje" hidden><picture><source type="image/avif" srcset="img/vonia-480.avif 480w, img/vonia-800.avif 800w, img/vonia-1200.avif 1200w" sizes="30vw"><img src="img/vonia-800.webp" srcset="img/vonia-480.webp 480w, img/vonia-800.webp 800w, img/vonia-1200.webp 1200w" sizes="30vw" width="2000" height="2500" alt="" loading="lazy" decoding="async"></picture></div><div data-photo="tualete" hidden><picture><source type="image/avif" srcset="img/tualetas-480.avif 480w, img/tualetas-800.avif 800w, img/tualetas-1200.avif 1200w" sizes="30vw"><img src="img/tualetas-800.webp" srcset="img/tualetas-480.webp 480w, img/tualetas-800.webp 800w, img/tualetas-1200.webp 1200w" sizes="30vw" width="2000" height="2667" alt="" loading="lazy" decoding="async"></picture></div><div data-photo="kambaryje" hidden><picture><source type="image/avif" srcset="img/radiatorius-480.avif 480w, img/radiatorius-800.avif 800w, img/radiatorius-1200.avif 1200w" sizes="30vw"><img src="img/radiatorius-800.webp" srcset="img/radiatorius-480.webp 480w, img/radiatorius-800.webp 800w, img/radiatorius-1200.webp 1200w" sizes="30vw" width="2000" height="3000" alt="" loading="lazy" decoding="async"></picture></div><div data-photo="kitur" hidden><picture><source type="image/avif" srcset="img/vamzdziai-480.avif 480w, img/vamzdziai-800.avif 800w, img/vamzdziai-1200.avif 1200w" sizes="30vw"><img src="img/vamzdziai-800.webp" srcset="img/vamzdziai-480.webp 480w, img/vamzdziai-800.webp 800w, img/vamzdziai-1200.webp 1200w" sizes="30vw" width="2000" height="3000" alt="" loading="lazy" decoding="async"></picture></div></div>
+        </div>
+        <noscript><p>Patarimus visiems gedimams rasite puslapyje <a href="gedimai.html">Gedimai</a>.</p></noscript>
       </div>
-      <a class="wh wh-1" href="darbai.html#dusas"><span class="elbow"><picture><source type="image/avif" srcset="img/dusas-480.avif 480w, img/dusas-800.avif 800w, img/dusas-1200.avif 1200w" sizes="(min-width: 900px) 48vw, 88vw"><img src="img/dusas-800.webp" srcset="img/dusas-480.webp 480w, img/dusas-800.webp 800w, img/dusas-1200.webp 1200w" sizes="(min-width: 900px) 48vw, 88vw" width="2000" height="2500" alt="Dušas su juodu stovu ir raštuotomis smėlio spalvos plytelėmis" loading="lazy" decoding="async"></picture></span><span class="cap">Dušas vietoj senos vonios</span><span class="wh-did">Išmontuota vonia, perkelti vandens išvadai, sumontuotas dušo stovas, praustuvas ir gyvatukas.</span></a>
-      <a class="wh wh-2" href="darbai.html#plautuve"><span class="elbow"><picture><source type="image/avif" srcset="img/plautuve-480.avif 480w, img/plautuve-800.avif 800w, img/plautuve-1200.avif 1200w" sizes="(min-width: 900px) 30vw, 60vw"><img src="img/plautuve-800.webp" srcset="img/plautuve-480.webp 480w, img/plautuve-800.webp 800w, img/plautuve-1200.webp 1200w" sizes="(min-width: 900px) 30vw, 60vw" width="2000" height="3000" alt="Balta plautuvė ir chromuotas maišytuvas ant medinio stalviršio" loading="lazy" decoding="async"></picture></span><span class="cap">Plautuvė naujame stalviršyje</span><span class="wh-did">Pailginti vandens ir nuotekų vamzdžiai, prijungta plautuvė, maišytuvas ir indaplovė.</span></a>
-      <a class="wh wh-3" href="darbai.html#vamzdziai"><span class="elbow"><picture><source type="image/avif" srcset="img/vamzdziai-480.avif 480w, img/vamzdziai-800.avif 800w, img/vamzdziai-1200.avif 1200w" sizes="(min-width: 900px) 30vw, 60vw"><img src="img/vamzdziai-800.webp" srcset="img/vamzdziai-480.webp 480w, img/vamzdziai-800.webp 800w, img/vamzdziai-1200.webp 1200w" sizes="(min-width: 900px) 30vw, 60vw" width="2000" height="3000" alt="Du nauji variniai vamzdžiai atidengtoje sienoje" loading="lazy" decoding="async"></picture></span><span class="cap">Nauji vamzdžiai prieš apdailą</span><span class="wh-did">Pakeisti šalto ir karšto vandens vamzdžiai, sandarumas patikrintas prieš uždarant sieną.</span></a>
     </section>
 
-    <section class="who">
-      <h2>Kas pas jus atvyks</h2>
+    <section class="build">
+      <div class="build-text">
+        <h2>Įrengiame naują santechniką</h2>
+        <p>Statote ar remontuojate? Susižymėkite darbus, ir gausite pasiūlymą pagal tikslų sąrašą.</p>
+        <ul>
+          <li><a href="irengimas.html#vonia">Vonia ir tualetas</a></li>
+          <li><a href="irengimas.html#virtuve">Virtuvė</a></li>
+          <li><a href="irengimas.html#sildymas">Šildymas ir karštas vanduo</a></li>
+          <li><a href="irengimas.html#vamzdynas">Vamzdynai</a></li>
+        </ul>
+        <a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a>
+      </div>
+      <div class="build-photo"><picture><source type="image/avif" srcset="img/vonia-480.avif 480w, img/vonia-800.avif 800w, img/vonia-1200.avif 1200w" sizes="(min-width: 900px) 50vw, 100vw"><img src="img/vonia-800.webp" srcset="img/vonia-480.webp 480w, img/vonia-800.webp 800w, img/vonia-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="2000" height="2500" alt="Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu" loading="lazy" decoding="async"></picture></div>
+    </section>
+
+    <section class="cases" data-testid="works-home">
+      <div class="cases-head"><h2>Darbų pavyzdžiai <span class="demo">[DEMO]</span></h2><a class="link" href="darbai.html">Visi darbų pavyzdžiai</a></div>
+      <a class="case case-1" href="darbai.html#dusas">
+        <span class="elbow"><picture><source type="image/avif" srcset="img/dusas-480.avif 480w, img/dusas-800.avif 800w, img/dusas-1200.avif 1200w" sizes="(min-width: 900px) 58vw, 100vw"><img src="img/dusas-800.webp" srcset="img/dusas-480.webp 480w, img/dusas-800.webp 800w, img/dusas-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="2000" height="2500" alt="Dušas su juodu stovu ir raštuotomis smėlio spalvos plytelėmis" loading="lazy" decoding="async"></picture></span>
+        <span class="case-text"><strong>Dušas vietoj senos vonios</strong><span>Vonia užėmė pusę patalpos, o maišytuvas lašėjo.</span><span>Išmontuota vonia, perkelti vandens išvadai, sumontuotas dušo stovas, praustuvas ir gyvatukas.</span></span>
+      </a>
+      <a class="case case-2" href="darbai.html#plautuve">
+        <span class="elbow"><picture><source type="image/avif" srcset="img/plautuve-480.avif 480w, img/plautuve-800.avif 800w, img/plautuve-1200.avif 1200w" sizes="(min-width: 900px) 34vw, 70vw"><img src="img/plautuve-800.webp" srcset="img/plautuve-480.webp 480w, img/plautuve-800.webp 800w, img/plautuve-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 70vw" width="2000" height="3000" alt="Balta plautuvė ir chromuotas maišytuvas ant medinio stalviršio" loading="lazy" decoding="async"></picture></span>
+        <span class="case-text"><strong>Plautuvė naujame stalviršyje</strong><span>Virtuvė bute</span></span>
+      </a>
+      <a class="case case-3" href="darbai.html#vamzdziai">
+        <span class="elbow"><picture><source type="image/avif" srcset="img/vamzdziai-480.avif 480w, img/vamzdziai-800.avif 800w, img/vamzdziai-1200.avif 1200w" sizes="(min-width: 900px) 34vw, 70vw"><img src="img/vamzdziai-800.webp" srcset="img/vamzdziai-480.webp 480w, img/vamzdziai-800.webp 800w, img/vamzdziai-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 70vw" width="2000" height="3000" alt="Du nauji variniai vamzdžiai atidengtoje sienoje" loading="lazy" decoding="async"></picture></span>
+        <span class="case-text"><strong>Nauji vamzdžiai prieš apdailą</strong><span>Senas namas</span></span>
+      </a>
+    </section>
+
+    <section class="trust">
+      <h2>Kainą sužinote prieš darbus</h2>
       <div>
-        <p class="who-say">Esu Vardas Pavardė <span class="demo">[DEMO]</span>, santechniku dirbu nuo 2012 m. <span class="demo">[DEMO]</span> Prieš darbą pasakau kainą, po darbo parodau, ką pakeičiau.</p>
-        <dl>
-          <div><dt>Garantija darbams</dt><dd>12 mėnesių <span class="demo">[DEMO]</span></dd></div>
-          <div><dt>Dokumentai</dt><dd>Sąskaita ir atliktų darbų sąrašas <span class="demo">[DEMO]</span></dd></div>
-        </dl>
-        <a class="link" href="apie.html">Garantija ir dažni klausimai</a>
+        <p>Jei atidarius sieną paaiškėja, kad reikia daugiau, sustojame ir pasitariame. Baigę parodome, ką pakeitėme, ir kartu patikriname, ar sausa.</p>
+        <div class="row"><a class="link" href="kaina.html">Kainos</a><a class="link" href="apie.html">Apie mus ir dažni klausimai</a></div>
       </div>
     </section>
-
-    <div class="home-end">
-      <section>
-        <h2>Ne gedimas, o nauja vonia?</h2>
-        <p>Susižymėkite, ką norite įrengti, ir gausite pasiūlymą pagal tikslų darbų sąrašą.</p>
-        <div class="row"><a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a><a class="link" href="paslaugos.html">Visos paslaugos</a></div>
-      </section>
-      <section>
-        <h2>Kainą sutariame prieš pradėdami</h2>
-        <p>Pamatę nuotraukas ar vietą, įvardijame darbus, medžiagas ir kainą. Jei paaiškėja, kad reikia daugiau, pirma pasitariame.</p>
-        <a class="link" href="kaina.html">Kainos ir nuo ko jos priklauso</a>
-      </section>
-    </div>
   </main>
   <footer class="foot">
     <div class="foot-main">
