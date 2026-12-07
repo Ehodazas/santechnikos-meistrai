@@ -55,7 +55,7 @@ test.describe('navigation @navigation', () => {
     await go(page, '');
     const toggle = page.getByTestId('nav-toggle');
     if (isMobile) await toggle.click();
-    const link = page.getByTestId('nav-menu').getByRole('link').last();
+    const link = page.getByTestId('nav-menu').locator('a:not([href^="tel:"])').last();
     const target = await link.evaluate(a => a.href);
     await link.click();
     await expect(page).toHaveURL(target);

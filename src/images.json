@@ -132,65 +132,65 @@
   "meistras": {
     "original": {
       "file": "src/img/meistras.jpg",
-      "width": 2128,
-      "height": 1867
+      "width": 1780,
+      "height": 1620
     },
     "variants": [
       {
         "file": "v2/img/meistras-480.avif",
         "format": "avif",
         "width": 480,
-        "height": 421,
+        "height": 437,
         "kb": 10
       },
       {
         "file": "v2/img/meistras-480.webp",
         "format": "webp",
         "width": 480,
-        "height": 421,
+        "height": 437,
         "kb": 14
       },
       {
         "file": "v2/img/meistras-800.avif",
         "format": "avif",
         "width": 800,
-        "height": 702,
+        "height": 728,
         "kb": 23
       },
       {
         "file": "v2/img/meistras-800.webp",
         "format": "webp",
         "width": 800,
-        "height": 702,
-        "kb": 33
+        "height": 728,
+        "kb": 34
       },
       {
         "file": "v2/img/meistras-1200.avif",
         "format": "avif",
         "width": 1200,
-        "height": 1053,
-        "kb": 43
+        "height": 1092,
+        "kb": 46
       },
       {
         "file": "v2/img/meistras-1200.webp",
         "format": "webp",
         "width": 1200,
-        "height": 1053,
-        "kb": 63
+        "height": 1092,
+        "kb": 65
       },
       {
         "file": "v2/img/meistras-1600.avif",
         "format": "avif",
         "width": 1600,
-        "height": 1404,
-        "kb": 70
+        "height": 1456,
+        "kb": 73
       },
       {
         "file": "v2/img/meistras-1600.webp",
         "format": "webp",
         "width": 1600,
-        "height": 1404,
-        "kb": 99
+        "height": 1456,
+        "kb": 104
       }
     ]
   },

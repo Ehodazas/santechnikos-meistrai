@@ -24,7 +24,7 @@ const nav = [
   ['gedimai.html', 'Gedimai'],
   ['irengimas.html', 'Įrengimas'],
   ['darbai.html', 'Darbai'],
-  ['kaina.html', 'Kaina'],
+  ['kaina.html', 'Kainos'],
   ['apie.html', 'Apie mus'],
   ['kontaktai.html', 'Kontaktai'],
 ];
@@ -60,6 +60,7 @@ export function page({ file, title, description, body, v, noindex = false, home 
     <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 4h14a18 18 0 0 1 18 18v14H22V22a4 4 0 0 0-4-4H4z"/></svg><span>Santechnikos meistrai</span></a>
     <nav id="meniu" data-testid="nav-menu" aria-label="Pagrindinis">
       ${nav.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('\n      ')}
+      <a class="nav-tel" href="tel:${c.phoneHref}">${c.phone}</a>
     </nav>
     <a class="top-call${home ? ' quiet' : ''}" href="tel:${c.phoneHref}"><span class="tc-short">Skambinti</span><span class="tc-num num">${c.phone}</span></a>
     <button class="toggle" type="button" data-testid="nav-toggle" aria-expanded="false" aria-controls="meniu">Meniu</button>
@@ -70,14 +71,14 @@ ${body}
   <footer class="foot">
     <div class="foot-main">
       <div>
-        <p class="foot-q">Lengviau papasakoti balsu?</p>
+        <p class="foot-q">Paskambinkite ir pasakykite, ką reikia sutvarkyti ar įrengti</p>
         <p><a class="foot-tel" href="tel:${c.phoneHref}">${c.phone}</a>${demo}</p>
         <div class="row">${chat}</div>
       </div>
       <dl>
-        <div><dt>Dirbame</dt><dd>${c.hours}${demo}</dd></div>
-        <div><dt>Atvykstame</dt><dd>${c.area}${demo}</dd></div>
-        <div><dt>Rašykite</dt><dd><a href="mailto:${c.email}">${c.email}</a>${demo}</dd></div>
+        <div><dt>Darbo laikas</dt><dd>${c.hours}${demo}</dd></div>
+        <div><dt>Teritorija</dt><dd>${c.area}${demo}</dd></div>
+        <div><dt>El. paštas</dt><dd><a href="mailto:${c.email}">${c.email}</a>${demo}</dd></div>
       </dl>
     </div>
     <div class="foot-end">

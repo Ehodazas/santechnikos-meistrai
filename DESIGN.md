@@ -12,10 +12,10 @@
 ## Auditas: kuo v1 sutapo su Elektros meistrais
 | Sritis | Elektros meistrai v2 | Santechnika v1 | v2 sprendimas |
 |---|---|---|---|
-| Hero | pilkas, siaura antraštė per visą plotį ir skydas, be nuotraukos | tamsus, tekstas kairėje, nuotrauka dešinėje | meistras tikroje vonioje (7/12, iki krašto), „Santechnikas Vilniuje“, sakinys ir vienas mygtukas |
+| Hero | pilkas, siaura antraštė per visą plotį ir skydas, be nuotraukos | tamsus, tekstas kairėje, nuotrauka dešinėje | meistras tikroje vonioje (7/12, iki krašto), „Santechnikas / Vilniuje ir rajone“, sakinys ir vienas mygtukas |
 | Skeletas | paslaugos → gedimai → darbai → 4 žingsniai → DUK → CTA | tas pats | 3 blokai pradžioje, visa kita puslapiuose pagal situaciją |
 | Žymėjimas | „01 / Paslaugos“, mono etiketės | „1 Turiu gedimą“, numeruotos eilutės | jokių sekcijų numerių ir etikečių virš antraščių |
-| Gedimo įrankis | 3 žingsnių vedlys radijo kortelėje | skirtukai + forma šalia | viena ikonų eilutė be konteinerio, toliau klausimai: „Kur bėga vanduo?“ → „Virtuvėje bėga vanduo“ |
+| Gedimo įrankis | 3 žingsnių vedlys radijo kortelėje | skirtukai + forma šalia | 5 ženklai vienoje eilutėje; pasirinkimas lieka matomas, po juo išsiskleidžia klausimas „Kur bėga vanduo?“ ir atsakymas |
 | Tipografija | Manrope + Inter | Archivo + Figtree | Times New Roman |
 | Judesys | jungiklis → laidas → nuotrauka užsidega | GSAP reveal visur | pasirinkus gedimą pakyla ir nurimsta vanduo |
 
@@ -23,7 +23,7 @@
 | Feature | Behaviour | Data | Test tag |
 |---|---|---|---|
 | Hero | viena nuoroda „Skambinti meistrui“; telefone viršaus „Skambinti“ pasirodo tik nuslinkus | `src/company.mjs` | @hero |
-| Diagnostika | problema → vieta → ką daryti ir susisiekti; matomas vienas žingsnis, „Atgal“, „Pradėti iš naujo“; būsena URL | `v2/js/faults.js` | @selector |
+| Diagnostika | 5 gedimai → vieta → ką daryti ir susisiekti; žingsniai išsiskleidžia vienas po kito, vietą galima pakeisti negrįžtant, „Atgal“, „Pradėti iš naujo“; būsena URL. Įrengimas nėra gedimas: jam atskira nuoroda | `v2/js/faults.js` | @selector |
 | Gedimo forma | trumpa, užpildoma iš rinkiklio | mailto juodraštis + kopijavimas | @fault-form |
 | Darbų sąrašas | pažymėti darbai kaupiasi ir patenka į įrengimo formą | sessionStorage | @work-list |
 | Įrengimo forma | išsamesnė, reikia bent vieno darbo arba aprašymo | mailto juodraštis + kopijavimas | @plan-form |
@@ -38,8 +38,8 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 ## Concept
 - **Pokalbis su meistru.** Hero pasako, ką darome. Diagnostika klausia taip, kaip klaustų meistras telefonu: „Kas nutiko?“, „Kur bėga vanduo?“, ir pakartoja: „Virtuvėje bėga vanduo“.
 - Signatūra: diagnostika, kurios fone pakyla vanduo. Klausimas, į kurį atsako: „Ar skambinti dabar, ir ką daryti, kol lauksiu?“
-- Formos kalba: **alkūnė** (vamzdžio posūkis) – logotipas, mygtuko kampas ir **ne daugiau kaip vienas** didelis apvalus kampas puslapyje, prie viršutinės nuotraukos ar lapo. Visos kitos nuotraukos, formos ir laukai statūs.
-- Remontas ir įrengimas atskirti kompozicija: remontas – siaura stačia nuotrauka ir tekstas kreminiame fone; įrengimas – smėlio juosta ir didelė interjero nuotrauka, iškylanti virš jos.
+- Formos kalba: **alkūnė** (vamzdžio posūkis) – logotipas, mygtuko kampas, gedimų ženklai (5 px storio vamzdis; šviesesnis tonas rodo, kas negerai, pasirinkus jis varinis) ir **ne daugiau kaip vienas** didelis apvalus kampas puslapyje.
+- Remontas ir įrengimas atskirti visur: remontas – kreminis fonas ir žalsvos pastabos, įrengimas – smėlio fonas (pradžia, paslaugų sąrašas, paslaugų puslapiai, darbų sąrašas).
 - Pasirinkimai yra tekstas, ne kortelės ar rėmeliai. Viename bloke – vienas pagrindinis mygtukas.
 
 ## Tokens
@@ -51,7 +51,7 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 | --jura / --jura-2 | #2F4B3C / #233A2E | mygtukai, ikonos, poraštė |
 | --graf / --ink-2 | #2A2B28 / #5B5E57 | tekstas / antrinis tekstas; didelių grafito plotų nėra |
 | Šriftas | Times New Roman; „Android“ – Tinos | 400 viskam, 700 tik etiketėms ir įspėjimams; nuorodos ir mygtukai 400 |
-| Dydžiai | tekstas 20 px, h1 iki 84 px (tik hero), h2 iki 48 px | |
+| Dydžiai | tekstas ir įžangos nuo 20 px, hero h1 40–76 px, h2 iki 48 px | hero antraštė lūžta tik po „Santechnikas“ |
 | Alkūnė | clamp(72px, 13vw, 200px) | viena puslapyje |
 
 ## Art direction
@@ -64,9 +64,9 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 | Animation | Purpose | Trigger | Tool | Reduced motion |
 |---|---|---|---|---|
 | Vanduo pakyla pasviręs, pervirsta ir nurimsta; grįžus į pradžią nuslūgsta | parodo, kad pasirinkimas priimtas; vienintelis vandens motyvas | gedimo pasirinkimas | CSS transform + `linear()` | fonas keičiasi iškart |
-| Naujas žingsnis pakyla, „Atgal“ – nusileidžia | kryptis | pasirinkimas | WAAPI 320 ms | keičiasi iškart |
 | Sekcijų tekstas pakyla 28 px, be skaidrumo | ramus atsiradimas | scroll | CSS view() | statiška |
-| Gedimo ikona pakyla 4 px | galima spausti | užvedimas | CSS | nėra |
+| Žingsnis išsiskleidžia: sekcijos aukštis auga 420 ms, turinys įslenka 10 px | matosi, iš kur atsirado klausimas | pasirinkimas | WAAPI (aukštis kaip akordeone) | iškart |
+| Gedimo pavadinimas pasibraukia, ženklo tonas tampa varinis | pasirinkimo būsena | užvedimas, pasirinkimas | CSS spalva | iškart |
 | Puslapių perėjimas 180 ms | tęstinumas | navigacija | @view-transition | nėra |
 | Darbas įsideda į sąrašą | grįžtamasis ryšys | pažymėjimas | WAAPI FLIP | iškart |
 
@@ -87,3 +87,5 @@ Pašalinta kaip beprasmiška: apskritas puslapio atsidengimas, nuotraukų kampų
 - 2026-12-07 – užsakovo užduotis: diagnostika iškelta iš hero, trys žingsniai, paletė kreminė + žalia + grafitas. Iš pradžios pašalinta pavyzdinė garantija ir patirtis: pasitikėjimą kuria darbo tvarka, ne skaičiai. Garantija [DEMO] liko `apie.html`.
 - 2026-12-07 – Lighthouse patikra vertina 5 matavimų medianą (`lighthouseRuns`), slenksčiai nepakeisti: vienas matavimas apkrautame kompiuteryje svyravo 80–100.
 - 2026-12-07 – vizualinis tobulinimas: meistro nuotrauka hero, realios darbų nuotraukos, smėlio tonas vietoj grafito blokų (grafitas + žalia priminė VITRA), viena alkūnė puslapyje. Meistro „klišė“ registre vengtina, bet čia jos prašo užsakovas: pasirinktas darbas iš nugaros tikroje patalpoje.
+- 2026-12-07 – galutinis tobulinimas: glaudesnis hero kadras; išgalvota garantija ir meistro patirtis pašalintos iš visos svetainės (`company.mjs`: `master`, `warranty` rodomi tik įrašius); darbų pavyzdžiai aprašo darbų apimtį, ne tariamus objektus.
+- 2026-12-07 – saugumas: dujų kvapas – paryškintas įspėjimas (nejungti šviesos, išeiti, 112); skubiais atvejais ne darbo metu siunčiame į namo avarinę tarnybą; cheminiai valikliai – nudegimo pavojus; sklendžių neveržti jėga.

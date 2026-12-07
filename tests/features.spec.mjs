@@ -35,29 +35,46 @@ test.describe('diagnostika @selector', () => {
       const form = `gedimai.html?gedimas=${f.id}&vieta=${p}#forma`;
       if (f.level === 'skubu') { await expect(main).toHaveAttribute('href', /^tel:\+370/); await expect(more).toHaveAttribute('href', form); }
       if (f.level === 'palauks') { await expect(main).toHaveAttribute('href', form); await expect(more).toHaveAttribute('href', /^tel:/); }
-      if (f.level === 'planas') { await expect(main).toHaveAttribute('href', /^irengimas\.html#(vonia|virtuve|sildymas|vamzdynas)$/); await expect(more).toHaveAttribute('href', /^tel:/); }
       await page.getByRole('button', { name: 'Pradėti iš naujo' }).click();
     }
   });
 
-  test('matomas tik vienas žingsnis, „Atgal“ grąžina po vieną', async ({ page }) => {
+  test('kitas žingsnis išsiskleidžia tik pasirinkus, „Atgal“ grąžina po vieną', async ({ page }) => {
     await page.goto('./');
-    const open = page.locator('[data-panel]:visible'), now = page.locator('[data-panel]:visible h3');
-    await expect(open).toHaveCount(1);
-    await expect(now).toHaveText('Pasirinkite problemą');
+    const p2 = page.locator('[data-panel="2"]'), p3 = page.locator('[data-panel="3"]');
+    await expect(p2).toBeHidden();
+    await expect(p3).toBeHidden();
     await pickFault(page, 'nesyla');
-    await expect(open).toHaveCount(1);
-    await expect(now).toHaveText('Kur nešyla radiatorius?');
+    await expect(page.locator('[data-fault=nesyla]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('where')).toHaveText('Kur nešyla radiatorius?');
     await expect(page.getByTestId('where')).toBeFocused();
+    await expect(p3).toBeHidden();
     await pickPlace(page, 'kambaryje');
-    await expect(open).toHaveCount(1);
-    await expect(now).toHaveText('Kambaryje nešyla radiatorius');
+    await expect(page.getByTestId('sentence')).toHaveText('Kambaryje nešyla radiatorius');
+    await pickPlace(page, 'vonioje'); // vietą galima pakeisti negrįžtant
+    await expect(page.getByTestId('sentence')).toHaveText('Vonioje nešyla radiatorius');
     await page.getByRole('button', { name: 'Atgal' }).click();
-    await expect(now).toHaveText('Kur nešyla radiatorius?');
+    await expect(p3).toBeHidden();
+    await expect(p2).toBeVisible();
     await page.getByRole('button', { name: 'Atgal' }).click();
-    await expect(now).toHaveText('Pasirinkite problemą');
+    await expect(p2).toBeHidden();
+    await expect(page.locator('[data-fault][aria-pressed=true]')).toHaveCount(0);
     expect(new URL(page.url()).search).toBe('');
+  });
+
+  test('įrengimas nėra gedimas, bet kelias į jį aiškus', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('[data-fault]')).toHaveCount(5);
+    await page.getByTestId('diag').getByRole('link', { name: 'Pasirinkite, ką įrengti' }).click();
+    await expect(page).toHaveURL(/irengimas\.html$/);
+  });
+
+  test('pavojingi atvejai turi aiškų įspėjimą', async ({ page }) => {
+    await page.goto('./?gedimas=kvapas&vieta=virtuveje');
+    await expect(page.getByTestId('answer').locator('[data-avoid]')).toContainText('112');
+    await page.goto('./?gedimas=bega&vieta=kitur');
+    await expect(page.getByTestId('answer')).toContainText('avarinei tarnybai');
+    await expect(page.getByTestId('answer')).toContainText('Elektrą išjunkite skydelyje, tik jei iki jo prieinate sausai');
   });
 
   test('klaviatūra, būsena nuorodoje ir perėjimas į užpildytą formą', async ({ page }) => {
@@ -78,7 +95,7 @@ test.describe('diagnostika @selector', () => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('./?gedimas=xx&vieta=toString');
-    await expect(page.locator('[data-panel="1"]')).toBeVisible();
+    await expect(page.locator('[data-panel="2"]')).toBeHidden();
     await page.goto('./?gedimas=uzsikimso&vieta=kambaryje'); // tokios poros nėra
     await expect(page.locator('[data-panel="2"]')).toBeVisible();
     expect(errors).toEqual([]);
@@ -291,9 +308,22 @@ test.describe('nuorodos ir pločiai @navigation', () => {
   }
 });
 
+test('iš kiekvieno puslapio galima paskambinti viršuje, meniu ir apačioje @navigation', async ({ page, isMobile }) => {
+  test.setTimeout(90_000);
+  for (const p of PAGES) {
+    await page.goto(p || './');
+    await expect(page.locator('.foot a[href^="tel:+370"]')).toBeVisible();
+    if (p) await expect(page.locator('.top-call')).toBeVisible();
+    if (isMobile) {
+      await page.getByTestId('nav-toggle').click();
+      await expect(page.getByTestId('nav-menu').locator('a[href^="tel:+370"]')).toBeVisible();
+    }
+  }
+});
+
 test('paslaugos veda į savo puslapį, kainą ir tinkamą užklausą @services', async ({ page }) => {
   await page.goto('paslaugos.html');
-  await expect(page.locator('.services a')).toHaveCount(6);
+  await expect(page.locator('.services li a')).toHaveCount(6);
   await page.getByRole('link', { name: /^Kanalizacijos atkimšimas/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kanalizacijos atkimšimas');
   await expect(page.locator('.prices caption')).toContainText('[DEMO]');
@@ -326,7 +356,7 @@ test.describe('darbų pavyzdžiai @works', () => {
     const item = page.locator('#plautuve');
     await expect(item).toBeInViewport();
     await expect(item).toContainText('[DEMO]');
-    await item.getByRole('link', { name: 'Reikia panašaus darbo' }).click();
+    await item.getByRole('link', { name: 'Pasirinkti panašius darbus' }).click();
     await expect(page).toHaveURL(/irengimas\.html#virtuve$/);
   });
 });

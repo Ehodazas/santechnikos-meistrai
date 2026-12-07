@@ -11,7 +11,8 @@ export const company = {
   // Tuščia reikšmė ('') mygtuką paslepia.
   whatsapp: '37060000000',
   viber: '+37060000000',
-  master: { name: 'Vardas Pavardė', since: '2012 m.' },
-  warranty: '12 mėnesių',
+  // Įrašykite tik tikrus duomenis. Kol tuščia, svetainėje nerodoma.
+  master: '',
+  warranty: '',
   siteUrl: 'https://ehodazas.github.io/santechnikos-meistrai/v2/',
 };

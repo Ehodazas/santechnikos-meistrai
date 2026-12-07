@@ -10,7 +10,7 @@ HTML failai čia sugeneruoti: keiskite šaltinius, ne juos.
 | Telefonas, el. paštas, darbo laikas, teritorija, rekvizitai, svetainės adresas | `src/company.mjs` |
 | Puslapių tekstai ir meta aprašymai | `src/pages.mjs` |
 | Antraštė, poraštė, `<head>` | `src/layout.mjs` |
-| Garantija, meistro vardas ir patirtis, „WhatsApp“ ir „Viber“ numeriai | `src/company.mjs` |
+| Meistro vardas, garantija (tušti nerodomi), „WhatsApp“ ir „Viber“ numeriai | `src/company.mjs` |
 | Paslaugos ir kainos | `src/services.mjs` |
 | Darbų pavyzdžiai | `src/works.mjs` |
 | Gedimai, vietos, pirmi žingsniai, skubumas | `v2/js/faults.js` |
@@ -22,7 +22,7 @@ Po pakeitimų paleiskite `npm run build`.
 ## Prieš naudojant tikrai įmonei
 
 1. `src/company.mjs` įrašykite tikrus duomenis ir nustatykite `demo: false`: dings žymos [DEMO].
-2. Patikrinkite kainas, garantiją ir atsakymus į klausimus: išjungus `demo` jie atrodys kaip tikri įsipareigojimai. Peržiūrėkite privatumo politiką ir paslaugų sąrašą su įmone.
+2. Patikrinkite kainas ir atsakymus į klausimus: išjungus `demo` jie atrodys kaip tikri įsipareigojimai. Peržiūrėkite privatumo politiką ir paslaugų sąrašą su įmone.
 3. Pakeiskite iliustracines nuotraukas ir išgalvotus darbų pavyzdžius tikrais.
 4. Formos tik paruošia laišką lankytojo el. pašto programoje. Norint siųsti tiesiai, reikia formų paslaugos arba serverio, ir tada reikia atnaujinti privatumo politiką bei CSP.
 

@@ -1,4 +1,4 @@
-import { places, levels, planAnchor, faultById, sentence } from './faults.js';
+import { levels, faultById, sentence } from './faults.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -41,23 +41,25 @@ if (diag) {
 
     const call = { href: `tel:${diag.dataset.tel}`, text: 'Skambinti meistrui' };
     const write = { href: `gedimai.html${q}#forma`, text: 'Palikti užklausą' };
-    const [main, more] = {
-      skubu: [call, write],
-      palauks: [write, call],
-      planas: [{ href: `irengimas.html#${planAnchor[p]}`, text: 'Žymėti darbus' }, call],
-    }[f.level];
+    const [main, more] = f.level === 'skubu' ? [call, write] : [write, call];
     for (const [sel, a] of [['[data-main]', main], ['[data-more]', more]]) { const el = $(sel, diag); el.href = a.href; el.textContent = a.text; }
   };
 
+  const press = (attr, value) => $$(`[data-${attr}]`, diag).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
+  let grow;
   const show = (user, back = false) => {
     const { fault: f, place: p } = state, step = !f ? 1 : !p ? 2 : 3;
+    const was = user ? diag.offsetHeight : 0;
     diag.dataset.step = step;
+    press('fault', f?.id);
+    press('place', p);
     if (f) {
-      $('[data-testid=where]', diag).textContent = f.level === 'planas' ? 'Kur planuojate darbus?' : `Kur ${f.phrase}?`;
+      $('[data-testid=where]', diag).textContent = `Kur ${f.phrase}?`;
       $$('[data-place]', diag).forEach(b => { b.parentElement.hidden = !f.places.includes(b.dataset.place); });
     }
     if (step === 3) answer(f, p);
-    panels.forEach(n => { n.hidden = +n.dataset.panel !== step; });
+    // Pasirinkimai lieka matomi, kitas žingsnis išsiskleidžia po jais.
+    panels.forEach(n => { n.hidden = +n.dataset.panel > step; });
     if (!user) return;
 
     const q = new URLSearchParams(location.search);
@@ -68,9 +70,13 @@ if (diag) {
 
     // Fokusas – ant naujo žingsnio antraštės, kad jį perskaitytų ir ekrano skaitytuvas.
     const panel = panels[step - 1], top = diag.getBoundingClientRect().top;
-    $('h3', panel).focus({ preventScroll: true });
+    (step === 1 ? $('[data-fault]', panel) : $('h3', panel)).focus({ preventScroll: true });
     if (top < 0) diag.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
-    if (!calm.matches) panel.animate([{ opacity: 0, transform: `translateY(${back ? -14 : 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT });
+    if (calm.matches) return;
+    grow?.cancel();
+    const now = diag.offsetHeight;
+    if (was !== now) grow = diag.animate([{ height: `${was}px` }, { height: `${now}px` }], { duration: 420, easing: OUT });
+    if (!back && step > 1) panel.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 80, easing: OUT, fill: 'backwards' });
   };
 
   diag.addEventListener('click', e => {
