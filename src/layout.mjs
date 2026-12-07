@@ -29,7 +29,7 @@ const nav = [
   ['kontaktai.html', 'Kontaktai'],
 ];
 
-export function page({ file, title, description, body, v, noindex = false, home = false, ogImage = 'virtuve-1200.webp', ld = '' }) {
+export function page({ file, title, description, body, v, noindex = false, home = false, ogImage = 'meistras-1200.webp', ld = '' }) {
   const url = c.siteUrl + (file === 'index.html' ? '' : file);
   // 404 rodomas bet kuriame gylyje, todėl jam reikia pastovaus pagrindo.
   const base = file === '404.html' ? `\n  <base href="${new URL(c.siteUrl).pathname}">` : '';
@@ -43,7 +43,7 @@ export function page({ file, title, description, body, v, noindex = false, home 
   <title>${title}</title>
   <meta name="description" content="${description}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-  <meta name="theme-color" content="#FAF2E0">
+  <meta name="theme-color" content="#FBF7EE">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="lt_LT">
   <meta property="og:title" content="${title}">

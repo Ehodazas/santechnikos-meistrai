@@ -2,16 +2,16 @@
 // level: 'skubu' – skambinti; 'palauks' – galima parašyti; 'planas' – įrengimo puslapis.
 
 export const places = {
-  virtuveje: { label: 'Virtuvėje', photo: 'virtuve', alt: 'Varinis maišytuvas virs baltos virtuvės plautuvės' },
-  vonioje: { label: 'Vonioje', photo: 'vonia', alt: 'Vonios kambarys su rausvu praustuvu ir raštuotomis plytelėmis' },
-  tualete: { label: 'Tualete', photo: 'tualetas', alt: 'Siauras tualetas su mažu praustuvu ir apvaliu veidrodžiu' },
-  kambaryje: { label: 'Kambaryje', photo: 'radiatorius', alt: 'Baltas radiatorius prie žalios sienos saulės šviesoje' },
-  kitur: { label: 'Kitur namuose', photo: 'vamzdziai', alt: 'Du variniai vamzdžiai atidengtoje sienoje' },
+  virtuveje: { label: 'Virtuvėje' },
+  vonioje: { label: 'Vonioje' },
+  tualete: { label: 'Tualete' },
+  kambaryje: { label: 'Kambaryje' },
+  kitur: { label: 'Kitur namuose' },
 };
 
 export const faults = [
   {
-    id: 'bega', phrase: 'bėga vanduo', title: 'Bėga vanduo', level: 'skubu',
+    id: 'bega', short: 'Bėga vanduo', phrase: 'bėga vanduo', title: 'Bėga vanduo', level: 'skubu',
     places: ['virtuveje', 'vonioje', 'tualete', 'kambaryje', 'kitur'],
     first: {
       virtuveje: 'Užsukite ventilius spintelėje po plautuve. Jei nepadeda, užsukite buto ar namo įvado sklendę.',
@@ -25,7 +25,7 @@ export const faults = [
     work: 'Randame, kur tiksliai prateka, ir keičiame jungtį, ventilį ar vamzdžio atkarpą.',
   },
   {
-    id: 'uzsikimso', phrase: 'užsikimšo kanalizacija', title: 'Užsikimšo kanalizacija', level: 'skubu',
+    id: 'uzsikimso', short: 'Užsikimšo', phrase: 'užsikimšo kanalizacija', title: 'Užsikimšo kanalizacija', level: 'skubu',
     places: ['virtuveje', 'vonioje', 'tualete', 'kitur'],
     first: {
       virtuveje: 'Nebeleiskite vandens į plautuvę ir išjunkite indaplovę: ji išleidžia vandenį į tą patį vamzdį.',
@@ -38,7 +38,7 @@ export const faults = [
     work: 'Išvalome užsikimšusią atkarpą, tikriname nuolydį ir jungtis.',
   },
   {
-    id: 'nesyla', phrase: 'nešyla radiatorius', title: 'Nešyla radiatorius', level: 'palauks',
+    id: 'nesyla', short: 'Nešyla', phrase: 'nešyla radiatorius', title: 'Nešyla radiatorius', level: 'palauks',
     places: ['kambaryje', 'vonioje', 'virtuveje', 'kitur'],
     first: {
       kambaryje: 'Patikrinkite, ar atsukta termostatinė galvutė ir abu radiatoriaus ventiliai.',
@@ -51,7 +51,7 @@ export const faults = [
     work: 'Išleidžiame orą, tikriname cirkuliaciją, keičiame netinkamus vožtuvus.',
   },
   {
-    id: 'kvapas', phrase: 'atsirado drėgmė ar kvapas', title: 'Drėgmė ar kvapas', level: 'palauks',
+    id: 'kvapas', short: 'Drėgmė, kvapas', phrase: 'atsirado drėgmė ar kvapas', title: 'Drėgmė ar kvapas', level: 'palauks',
     places: ['vonioje', 'virtuveje', 'tualete', 'kambaryje', 'kitur'],
     first: {
       vonioje: 'Įpilkite vandens į seniai naudotą trapą ar dušo nuotaką: išdžiūvęs sifonas praleidžia kvapą.',
@@ -65,7 +65,7 @@ export const faults = [
     work: 'Ieškome nesandarios jungties ar sifono ir paaiškiname, ką reikia keisti.',
   },
   {
-    id: 'srove', phrase: 'silpna vandens srovė', title: 'Silpna vandens srovė', level: 'palauks',
+    id: 'srove', short: 'Silpna srovė', phrase: 'silpna vandens srovė', title: 'Silpna vandens srovė', level: 'palauks',
     places: ['virtuveje', 'vonioje', 'tualete', 'kitur'],
     first: {
       virtuveje: 'Atsukite maišytuvo galo sietelį ir praplaukite. Dažnai kaltos jame susikaupusios nuosėdos.',
@@ -78,7 +78,7 @@ export const faults = [
     work: 'Tikriname slėgį, filtrus ir reduktorių, randame užakusią atkarpą.',
   },
   {
-    id: 'irengimas', phrase: 'planuoju darbus', title: 'Planuoju įrengimą', level: 'planas',
+    id: 'irengimas', short: 'Noriu įrengti', phrase: 'planuoju darbus', title: 'Planuoju įrengimą', level: 'planas',
     places: ['vonioje', 'virtuveje', 'tualete', 'kambaryje', 'kitur'],
     first: {
       vonioje: 'Susižymėkite, ką norite įrengti: praustuvą, dušą, vonią, klozetą ar gyvatuką.',

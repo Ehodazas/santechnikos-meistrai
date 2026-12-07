@@ -39,13 +39,16 @@ Nuotraukos iš „Unsplash“ (Unsplash License), originalai `src/img/` į Git n
 
 | Failas | Unsplash ID |
 | --- | --- |
-| virtuve | 1564518823771-494a12735793 |
 | vonia | 1737233536991-8ee3f92b7781 |
 | tualetas | 1617850687405-a18454436d77 |
 | radiatorius | 1772066043908-0033fd15ecc4 |
-| vamzdziai | 1694827893591-af9b80361599 |
 | plautuve | 1523413651479-597eb2da0ad6 |
+| meistras (apkarpyta) | 1749532125405-70950966b0e5 |
+| klozetas | 1676210134050-6f12c6898395 |
+| sifonas (prislopintos spalvos) | 1676210134188-4c05dd172f89 |
+| sildytuvas | 1620653713380-7a34b773fef8 |
+| siena | 1768321913920-d3ac011e0683 |
+| rankos | 1594072282386-915fadf1a2d6 |
 | dusas | 1643949700446-7905f6e08b33 |
-| ciaupas | 1706622710966-331f0d5127e5 |
 
 Šriftas – įrenginyje esantis „Times New Roman“. Kur jo nėra („Android“), naudojamas tų pačių matmenų „Tinos“ (SIL Open Font License 1.1).

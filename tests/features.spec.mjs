@@ -42,21 +42,21 @@ test.describe('diagnostika @selector', () => {
 
   test('matomas tik vienas žingsnis, „Atgal“ grąžina po vieną', async ({ page }) => {
     await page.goto('./');
-    const open = page.locator('[data-panel]:visible'), now = page.getByTestId('trail').locator('[aria-current=step]');
+    const open = page.locator('[data-panel]:visible'), now = page.locator('[data-panel]:visible h3');
     await expect(open).toHaveCount(1);
-    await expect(now).toHaveText('Problema');
+    await expect(now).toHaveText('Pasirinkite problemą');
     await pickFault(page, 'nesyla');
     await expect(open).toHaveCount(1);
-    await expect(now).toHaveText('Vieta');
+    await expect(now).toHaveText('Kur nešyla radiatorius?');
     await expect(page.getByTestId('where')).toHaveText('Kur nešyla radiatorius?');
     await expect(page.getByTestId('where')).toBeFocused();
     await pickPlace(page, 'kambaryje');
     await expect(open).toHaveCount(1);
-    await expect(now).toHaveText('Ką daryti');
+    await expect(now).toHaveText('Kambaryje nešyla radiatorius');
     await page.getByRole('button', { name: 'Atgal' }).click();
-    await expect(now).toHaveText('Vieta');
+    await expect(now).toHaveText('Kur nešyla radiatorius?');
     await page.getByRole('button', { name: 'Atgal' }).click();
-    await expect(now).toHaveText('Problema');
+    await expect(now).toHaveText('Pasirinkite problemą');
     expect(new URL(page.url()).search).toBe('');
   });
 
@@ -112,7 +112,7 @@ test.describe('hero @hero', () => {
     test.skip(!isMobile, 'tik telefone');
     await page.goto('./');
     await expect(page.locator('.top-call')).toBeHidden();
-    await page.locator('.trust').scrollIntoViewIfNeeded();
+    await page.locator('.cases').scrollIntoViewIfNeeded();
     await expect(page.locator('.top-call')).toBeVisible();
   });
 });
@@ -283,7 +283,7 @@ test.describe('nuorodos ir pločiai @navigation', () => {
         await page.goto(p || './');
         const r = await page.evaluate(() => ({
           over: document.documentElement.scrollWidth - innerWidth,
-          small: [...document.querySelectorAll('.btn, .link, .opt, .picks button, .work-opt, .toggle, .top-call, summary, select')].filter(e => e.checkVisibility() && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 80)),
+          small: [...document.querySelectorAll('.btn, .link, .opt, .diag button, .work-opt, .toggle, .top-call, summary, select')].filter(e => e.checkVisibility() && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 80)),
         }));
         expect(r, `/${p}`).toEqual({ over: 0, small: [] });
       }
@@ -363,7 +363,7 @@ test.describe('judesys @reduced-motion', () => {
     });
   }
 
-  test('su judesiu: pasirinkus pakyla lygis', async ({ page }) => {
+  test('su judesiu: pasirinkus pakyla vanduo', async ({ page }) => {
     await page.goto('./');
     await pickFault(page, 'bega');
     await expect.poll(() => page.evaluate(() => document.getAnimations().some(a => a.effect.pseudoElement === '::before' && a.transitionProperty === 'transform'))).toBe(true);

@@ -26,7 +26,7 @@ if (quiet) new IntersectionObserver(([e]) => quiet.classList.toggle('quiet', e.i
 /* ---------- Diagnostika: problema → vieta → ką daryti ---------- */
 const diag = $('[data-diag]');
 if (diag) {
-  const panels = $$('[data-panel]', diag), trail = $$('.trail li', diag);
+  const panels = $$('[data-panel]', diag);
   const params = new URLSearchParams(location.search);
   const state = { fault: faultById(params.get('gedimas')), place: null };
   if (state.fault?.places.includes(params.get('vieta'))) state.place = params.get('vieta');
@@ -38,7 +38,6 @@ if (diag) {
     $('[data-note]', diag).textContent = level.note;
     $('[data-steps]', diag).replaceChildren(...[f.first[p], ...f.steps].map(t => Object.assign(document.createElement('li'), { textContent: t })));
     $('[data-avoid]', diag).textContent = f.avoid;
-    $$('[data-photo]', diag).forEach(n => { n.hidden = n.dataset.photo !== p; });
 
     const call = { href: `tel:${diag.dataset.tel}`, text: 'Skambinti meistrui' };
     const write = { href: `gedimai.html${q}#forma`, text: 'Palikti užklausą' };
@@ -53,7 +52,6 @@ if (diag) {
   const show = (user, back = false) => {
     const { fault: f, place: p } = state, step = !f ? 1 : !p ? 2 : 3;
     diag.dataset.step = step;
-    trail.forEach((li, i) => (i + 1 === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
     if (f) {
       $('[data-testid=where]', diag).textContent = f.level === 'planas' ? 'Kur planuojate darbus?' : `Kur ${f.phrase}?`;
       $$('[data-place]', diag).forEach(b => { b.parentElement.hidden = !f.places.includes(b.dataset.place); });

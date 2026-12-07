@@ -39,83 +39,85 @@ const rooms = [
   { id: 'vonia', title: 'Vonia ir tualetas', photo: 'vonia', alt: 'Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu', text: 'Vamzdžių vietas reikia žinoti prieš klijuojant plyteles, todėl kreipkitės dar iki apdailos.', works: ['Praustuvas ir maišytuvas', 'Pastatomas klozetas', 'Pakabinamas klozetas su rėmu', 'Dušo kabina ar padėklas', 'Vonia', 'Gyvatukas', 'Skalbimo mašinos prijungimas'] },
   { id: 'virtuve', title: 'Virtuvė', photo: 'plautuve', alt: 'Balta plautuvė ir chromuotas maišytuvas ant medinio stalviršio', text: 'Pasakykite, kur stovės plautuvė ir indaplovė. Jei jos keičia vietą, gali tekti pailginti vandens ir nuotekų vamzdžius.', works: ['Plautuvė ir maišytuvas', 'Indaplovės prijungimas', 'Vandens filtras'] },
   { id: 'sildymas', title: 'Šildymas ir karštas vanduo', photo: 'radiatorius', alt: 'Baltas sekcijinis radiatorius prie žalios sienos', text: 'Daugiabučio šildymo sistemos pakeitimus reikia derinti su namo administratoriumi ar bendrija.', works: ['Radiatorių keitimas', 'Grindinis šildymas', 'Katilo prijungimas', 'Vandens šildytuvas', 'Sistemos praplovimas ir balansavimas'] },
-  { id: 'vamzdynas', title: 'Vamzdynai', photo: 'vamzdziai', alt: 'Variniai vamzdžiai atidengtoje medinėje sienoje', text: 'Senus metalinius vamzdžius patogiausia keisti per remontą, kol sienos atidengtos.', works: ['Senų vamzdžių keitimas', 'Vandens įvadas ir skaitiklio mazgas', 'Kanalizacijos vamzdynas', 'Filtrai ir slėgio reduktorius'] },
+  { id: 'vamzdynas', title: 'Vamzdynai', photo: 'siena', alt: 'Nauji vamzdžiai atidengtoje mūrinėje sienoje', text: 'Senus metalinius vamzdžius patogiausia keisti per remontą, kol sienos atidengtos.', works: ['Senų vamzdžių keitimas', 'Vandens įvadas ir skaitiklio mazgas', 'Kanalizacijos vamzdynas', 'Filtrai ir slėgio reduktorius'] },
 ];
 
 /* ---------- Pradžia ---------- */
+const icon = {
+  bega: '<path d="M4 9h13a7 7 0 0 1 7 7v1M11 9V5M7 5h8M4 15h12a2 2 0 0 1 2 2h6M24 21c1.600 2.200 2.500 3.400 2.500 4.700a2.500 2.500 0 0 1-5 0c0-1.300.9-2.500 2.500-4.700z"/>',
+  uzsikimso: '<path d="M7 4v14a5.500 5.500 0 0 0 11 0v-3a3 3 0 0 1 3-3h7M12 4v14a.5.5 0 0 0 1 0v-3a8 8 0 0 1 8-8h7M4 4h11"/>',
+  nesyla: '<path d="M4 11h24M4 22h24M7 7h3v19H7zM14.500 7h3v19h-3zM22 7h3v19h-3z"/>',
+  kvapas: '<path d="M16 4c5 6.200 8 10 8 14.500a8 8 0 0 1-16 0C8 14 11 10.200 16 4zM12.500 18.500a3.500 3.500 0 0 0 3.500 3.500"/>',
+  srove: '<path d="M16 3v5M7 15a9 7 0 0 1 18 0zM11 20v2M16 20v7M21 20v2"/>',
+  irengimas: '<path d="M27 9.500a7 7 0 0 1-9.300 6.600L9 24.800a2.700 2.700 0 0 1-3.800-3.800l8.700-8.700A7 7 0 0 1 22.500 3l-4 4 .7 3.800 3.800.7z"/>',
+};
 const home = `
     <section class="hero">
-      <div class="hero-photo">${pic('virtuve', 'Varinis maišytuvas virs baltos virtuvės plautuvės', '(min-width: 900px) 58vw, 100vw', { eager: true })}</div>
+      <div class="hero-photo">${pic('meistras', 'Santechnikas tvarko vamzdžius vonios kambaryje, šalia įrankių dėžė', '(min-width: 900px) 62vw, 125vw', { eager: true })}</div>
       <div class="hero-text">
-        <h1>Taisome ir įrengiame santechniką Vilniuje</h1>
-        <p class="lead">Šaliname nuotėkius ir užsikimšimus, montuojame prietaisus, keičiame vamzdžius butuose, namuose ir patalpose.</p>
+        <h1>Santechnikas Vilniuje</h1>
+        <p class="lead">Taisome gedimus ir įrengiame naują santechniką butuose, namuose ir patalpose.</p>
         ${callBtn('primary-cta')}
       </div>
     </section>
 
     <section class="diag" id="diagnostika" data-diag data-step="1" data-tel="${c.phoneHref}" data-testid="diag" aria-labelledby="diag-h">
-      <div class="diag-side">
-        <h2 id="diag-h">Kas nutiko namuose?</h2>
-        <ol class="trail" data-testid="trail">
-          <li aria-current="step">Problema</li>
-          <li>Vieta</li>
-          <li>Ką daryti</li>
-        </ol>
-      </div>
+      <h2 id="diag-h">Kas nutiko namuose?</h2>
       <div class="diag-main">
         <div class="step" data-panel="1">
-          <h3 tabindex="-1">Pasirinkite problemą</h3>
-          <ul class="picks">
-            ${faults.map(f => `<li${f.level === 'planas' ? ' class="apart"' : ''}><button type="button" data-fault="${f.id}">${f.title}</button></li>`).join('\n            ')}
+          <h3 class="sr" tabindex="-1">Pasirinkite problemą</h3>
+          <ul class="faults-row">
+            ${faults.map(f => `<li><button type="button" data-fault="${f.id}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon[f.id]}</svg><span>${f.short}</span></button></li>`).join('\n            ')}
           </ul>
         </div>
         <div class="step" data-panel="2" hidden>
           <h3 tabindex="-1" data-testid="where"></h3>
-          <ul class="picks">
+          <ul class="places-row">
             ${Object.entries(places).map(([id, p]) => `<li><button type="button" data-place="${id}">${p.label}</button></li>`).join('\n            ')}
           </ul>
           <button class="link back" type="button" data-back>Atgal</button>
         </div>
         <div class="step" data-panel="3" data-testid="answer" hidden>
-          <div class="answer-text">
+          <div>
             <h3 tabindex="-1" data-testid="sentence"></h3>
             <p class="verdict"><strong data-verdict></strong> <span data-note></span></p>
+            <div class="row"><a class="btn" data-testid="answer-main" data-main href="tel:${c.phoneHref}">Skambinti meistrui</a><a class="link" data-testid="answer-more" data-more href="gedimai.html#forma">Palikti užklausą</a></div>
+          </div>
+          <div>
             <ul class="todo" data-steps></ul>
             <p class="avoid" data-avoid></p>
-            <div class="row"><a class="btn" data-testid="answer-main" data-main href="tel:${c.phoneHref}">Skambinti meistrui</a><a class="link" data-testid="answer-more" data-more href="gedimai.html#forma">Palikti užklausą</a></div>
             <div class="row back"><button class="link" type="button" data-back>Atgal</button><button class="link" type="button" data-restart>Pradėti iš naujo</button></div>
           </div>
-          <div class="answer-photo" aria-hidden="true">${Object.entries(places).map(([id, p]) => `<div data-photo="${id}" hidden>${pic(p.photo, '', '30vw')}</div>`).join('')}</div>
         </div>
         <noscript><p>Patarimus visiems gedimams rasite puslapyje <a href="gedimai.html">Gedimai</a>.</p></noscript>
       </div>
     </section>
 
+    <section class="fix">
+      <div class="fix-photo">${pic('klozetas', 'Meistras tvirtina klozeto nuleidimo mygtuką vonioje', '(min-width: 900px) 42vw, 100vw')}</div>
+      <div class="fix-text">
+        <h2>Taisome, kas sugedo</h2>
+        <p>Randame priežastį, pasakome kainą ir tik tada imamės darbo. Baigę kartu patikriname, ar sausa.</p>
+        <ul>
+          ${services.filter(s => ['rankos', 'sifonas', 'radiatorius'].includes(s.photo)).map(s => `<li><a href="${s.file}">${s.title}</a></li>`).join('\n          ')}
+          <li><a href="kaina.html">Kainos</a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="build">
       <div class="build-text">
-        <h2>Įrengiame naują santechniką</h2>
+        <h2>Įrengiame naujai</h2>
         <p>Statote ar remontuojate? Susižymėkite darbus, ir gausite pasiūlymą pagal tikslų sąrašą.</p>
-        <ul>
-          ${rooms.map(r => `<li><a href="irengimas.html#${r.id}">${r.title}</a></li>`).join('\n          ')}
-        </ul>
         <a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a>
       </div>
-      <div class="build-photo">${pic('vonia', 'Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu', '(min-width: 900px) 50vw, 100vw')}</div>
+      <div class="build-photo">${pic('vonia', 'Vonios kambarys su pakabinamu klozetu ir rausvu praustuvu', '(min-width: 900px) 58vw, 100vw')}</div>
     </section>
 
     <section class="cases" data-testid="works-home">
-      <div class="cases-head"><h2>Darbų pavyzdžiai${demo}</h2><a class="link" href="darbai.html">Visi darbų pavyzdžiai</a></div>
-      ${works.slice(0, 3).map((w, i) => `<a class="case case-${i + 1}" href="darbai.html#${w.photo}">
-        <span class="elbow">${pic(w.photo, w.alt, i ? '(min-width: 900px) 34vw, 70vw' : '(min-width: 900px) 58vw, 100vw')}</span>
-        <span class="case-text"><strong>${w.title}</strong>${i ? `<span>${w.place}</span>` : `<span>${w.was}</span><span>${w.did}</span>`}</span>
-      </a>`).join('\n      ')}
-    </section>
-
-    <section class="trust">
-      <h2>Kainą sužinote prieš darbus</h2>
-      <div>
-        <p>Jei atidarius sieną paaiškėja, kad reikia daugiau, sustojame ir pasitariame. Baigę parodome, ką pakeitėme, ir kartu patikriname, ar sausa.</p>
-        <div class="row"><a class="link" href="kaina.html">Kainos</a><a class="link" href="apie.html">Apie mus ir dažni klausimai</a></div>
+      <div class="cases-head"><h2>Darbų pavyzdžiai${demo}</h2><a class="link" href="darbai.html">Visi darbai</a></div>
+      <div class="strip">
+        ${works.slice(0, 3).map((w, i) => `<a class="case" href="darbai.html#${w.photo}"><span>${pic(w.photo, w.alt, i ? '(min-width: 600px) 34vw, 50vw' : '(min-width: 600px) 42vw, 100vw')}</span>${w.title}</a>`).join('\n        ')}
       </div>
     </section>`;
 
@@ -123,15 +125,14 @@ const home = `
 const darbai = `
     <div class="plan-head">
       <h1>Darbų pavyzdžiai</h1>
-      <p class="lead">${c.demo ? 'Svetainė demonstracinė: darbai išgalvoti, nuotraukos iliustracinės. Čia bus tikri įmonės objektai.' : 'Kas buvo, ką padarėme ir kaip atrodo dabar.'}</p>
+      <p class="lead">${c.demo ? 'Svetainė demonstracinė: darbai išgalvoti, nuotraukos iliustracinės. Čia bus tikri įmonės objektai.' : 'Ką padarėme ir kaip atrodo dabar.'}</p>
     </div>
     <div class="works">
       ${works.map((w, i) => `<article class="work-item" id="${w.photo}" data-testid="work-item">
-        <div class="elbow">${pic(w.photo, w.alt, '(min-width: 900px) 46vw, 88vw', { eager: i === 0 })}</div>
+        <div class="wi-photo">${pic(w.photo, w.alt, '(min-width: 900px) 46vw, 88vw', { eager: i === 0 || (i === 1 && 'plain') })}</div>
         <div class="wi-text">
           <h2>${w.title}${demo}</h2>
-          <p>${w.place}</p>
-          <dl><div><dt>Kas buvo</dt><dd>${w.was}</dd></div><div><dt>Ką padarėme</dt><dd>${w.did}</dd></div></dl>
+          <p>${w.did}</p>
           <a class="link" href="irengimas.html#${w.link}">Reikia panašaus darbo</a>
         </div>
       </article>`).join('\n      ')}
@@ -199,7 +200,7 @@ const irengimas = `
     <div class="plan">
       <div class="rooms">
         ${rooms.map((r, i) => `<section class="room" id="${r.id}">
-          <div class="room-photo elbow">${pic(r.photo, r.alt, '(min-width: 900px) 30vw, 70vw', { eager: i === 0 })}</div>
+          <div class="room-photo">${pic(r.photo, r.alt, '(min-width: 900px) 30vw, 70vw', { eager: i === 0 })}</div>
           <div class="room-body">
             <h2>${r.title}</h2>
             <p>${r.text}</p>
@@ -261,7 +262,7 @@ const service = s => `
         <p class="lead">${s.lead}</p>
         <div class="row">${callBtn('primary-cta')}<a class="link" href="${s.go[0]}">${s.go[1]}</a></div>
       </div>
-      <div class="sv-photo elbow-still">${pic(s.photo, s.alt, '(min-width: 900px) 42vw, 100vw', { eager: true })}</div>
+      <div class="sv-photo">${pic(s.photo, s.alt, '(min-width: 900px) 42vw, 100vw', { eager: true })}</div>
       <section class="sv-when"><h2>Kada kreiptis</h2><ul>${s.when.map(t => `<li>${t}</li>`).join('')}</ul></section>
       <section class="sv-does"><h2>Ką padarome</h2><ol>${s.does.map(t => `<li>${t}</li>`).join('')}</ol></section>
       <p class="sv-note">${s.note}</p>
@@ -303,7 +304,7 @@ const apie = `
 const kaina = `
     <article class="price">
       <h1>Kainos ir nuo ko jos priklauso</h1>
-      <div class="price-photo">${pic('ciaupas', 'Ranka atsuka varinį čiaupą', '(min-width: 900px) 58vw, 100vw', { eager: true })}</div>
+      <div class="price-photo">${pic('siena', 'Nauji vamzdžiai atidengtoje mūrinėje sienoje', '(min-width: 900px) 58vw, 100vw', { eager: true })}</div>
       <p class="lead">Tikslią kainą įvardijame, kai žinome, ką reikia padaryti. Darbus pradedame tik jums pritarus.</p>
       <div class="price-list">
         ${priceTable(services.flatMap(s => s.prices).filter(([, p]) => p.startsWith('nuo')), 'Orientacinės kainos be medžiagų')}
@@ -379,7 +380,7 @@ const notFound = `
     </div>`;
 
 const ld = `
-  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Plumber', name: c.name, url: c.siteUrl, areaServed: c.area, image: `${c.siteUrl}img/virtuve-1200.webp` })}</script>`;
+  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Plumber', name: c.name, url: c.siteUrl, areaServed: c.area, image: `${c.siteUrl}img/meistras-1200.webp` })}</script>`;
 
 const brand = ' | Santechnikos meistrai';
 export const pages = [
@@ -389,8 +390,8 @@ export const pages = [
   { file: 'apie.html', title: 'Apie mus, garantija ir klausimai' + brand, description: 'Kas atvyks, kokia garantija darbams, kokius dokumentus gausite ir atsakymai į dažnus klausimus apie santechniko darbus.', body: apie },
   { file: 'gedimai.html', title: 'Santechnikos gedimai: ką daryti' + brand, description: 'Kur užsukti vandenį ir ką daryti, kai bėga vanduo, užsikimšo kanalizacija, nešyla radiatorius ar nusilpo vandens srovė.', body: gedimai },
   { file: 'irengimas.html', title: 'Santechnikos įrengimas' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbai. Pažymėkite, ką norite įrengti, ir gaukite pasiūlymą pagal darbų sąrašą.', body: irengimas, ogImage: 'vonia-1200.webp' },
-  { file: 'darbai.html', title: 'Santechnikos darbų pavyzdžiai' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbų pavyzdžiai: kas buvo prieš darbus ir kas padaryta.', body: darbai, ogImage: 'dusas-1200.webp' },
-  { file: 'kaina.html', title: 'Santechniko darbų kaina' + brand, description: 'Orientacinės santechnikos darbų kainos, nuo ko jos priklauso, kas perka medžiagas ir kokios nuotraukos padeda greičiau gauti pasiūlymą.', body: kaina, ogImage: 'ciaupas-1200.webp' },
+  { file: 'darbai.html', title: 'Santechnikos darbų pavyzdžiai' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbų pavyzdžiai su nuotraukomis ir trumpu padarytų darbų aprašymu.', body: darbai, ogImage: 'dusas-1200.webp' },
+  { file: 'kaina.html', title: 'Santechniko darbų kaina' + brand, description: 'Orientacinės santechnikos darbų kainos, nuo ko jos priklauso, kas perka medžiagas ir kokios nuotraukos padeda greičiau gauti pasiūlymą.', body: kaina, ogImage: 'siena-1200.webp' },
   { file: 'kontaktai.html', title: 'Kontaktai' + brand, description: 'Santechnikos meistrų telefonas, el. paštas, darbo laikas ir aptarnaujama teritorija. Praneškite apie gedimą ar planuojamus darbus.', body: kontaktai, ogImage: 'tualetas-1200.webp' },
   { file: 'privatumo-politika.html', title: 'Privatumo politika' + brand, description: 'Kokius duomenis gauname, kai kreipiatės dėl santechnikos gedimo ar darbų, kam juos naudojame ir kiek laiko saugome.', body: privatumas },
   { file: '404.html', title: 'Puslapis nerastas' + brand, description: 'Šio puslapio nėra. Grįžkite į Santechnikos meistrų svetainės pradžią arba atsidarykite gedimų patarimus.', body: notFound, noindex: true },

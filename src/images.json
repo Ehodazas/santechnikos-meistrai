@@ -1,55 +1,4 @@
 {
-  "ciaupas": {
-    "original": {
-      "file": "src/img/ciaupas.jpg",
-      "width": 2000,
-      "height": 1333
-    },
-    "variants": [
-      {
-        "file": "v2/img/ciaupas-480.avif",
-        "format": "avif",
-        "width": 480,
-        "height": 320,
-        "kb": 9
-      },
-      {
-        "file": "v2/img/ciaupas-480.webp",
-        "format": "webp",
-        "width": 480,
-        "height": 320,
-        "kb": 12
-      },
-      {
-        "file": "v2/img/ciaupas-800.avif",
-        "format": "avif",
-        "width": 800,
-        "height": 533,
-        "kb": 17
-      },
-      {
-        "file": "v2/img/ciaupas-800.webp",
-        "format": "webp",
-        "width": 800,
-        "height": 533,
-        "kb": 24
-      },
-      {
-        "file": "v2/img/ciaupas-1200.avif",
-        "format": "avif",
-        "width": 1200,
-        "height": 800,
-        "kb": 29
-      },
-      {
-        "file": "v2/img/ciaupas-1200.webp",
-        "format": "webp",
-        "width": 1200,
-        "height": 800,
-        "kb": 41
-      }
-    ]
-  },
   "dusas": {
     "original": {
       "file": "src/img/dusas.jpg",
@@ -98,6 +47,150 @@
         "width": 1200,
         "height": 1500,
         "kb": 100
+      },
+      {
+        "file": "v2/img/dusas-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2000,
+        "kb": 118
+      },
+      {
+        "file": "v2/img/dusas-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2000,
+        "kb": 145
+      }
+    ]
+  },
+  "klozetas": {
+    "original": {
+      "file": "src/img/klozetas.jpg",
+      "width": 2000,
+      "height": 2644
+    },
+    "variants": [
+      {
+        "file": "v2/img/klozetas-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 635,
+        "kb": 14
+      },
+      {
+        "file": "v2/img/klozetas-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 635,
+        "kb": 20
+      },
+      {
+        "file": "v2/img/klozetas-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 1058,
+        "kb": 29
+      },
+      {
+        "file": "v2/img/klozetas-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 1058,
+        "kb": 39
+      },
+      {
+        "file": "v2/img/klozetas-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 1586,
+        "kb": 49
+      },
+      {
+        "file": "v2/img/klozetas-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 1586,
+        "kb": 69
+      },
+      {
+        "file": "v2/img/klozetas-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2115,
+        "kb": 76
+      },
+      {
+        "file": "v2/img/klozetas-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2115,
+        "kb": 109
+      }
+    ]
+  },
+  "meistras": {
+    "original": {
+      "file": "src/img/meistras.jpg",
+      "width": 2128,
+      "height": 1867
+    },
+    "variants": [
+      {
+        "file": "v2/img/meistras-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 421,
+        "kb": 10
+      },
+      {
+        "file": "v2/img/meistras-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 421,
+        "kb": 14
+      },
+      {
+        "file": "v2/img/meistras-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 702,
+        "kb": 23
+      },
+      {
+        "file": "v2/img/meistras-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 702,
+        "kb": 33
+      },
+      {
+        "file": "v2/img/meistras-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 1053,
+        "kb": 43
+      },
+      {
+        "file": "v2/img/meistras-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 1053,
+        "kb": 63
+      },
+      {
+        "file": "v2/img/meistras-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 1404,
+        "kb": 70
+      },
+      {
+        "file": "v2/img/meistras-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 1404,
+        "kb": 99
       }
     ]
   },
@@ -149,6 +242,20 @@
         "width": 1200,
         "height": 1800,
         "kb": 48
+      },
+      {
+        "file": "v2/img/plautuve-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2400,
+        "kb": 53
+      },
+      {
+        "file": "v2/img/plautuve-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2400,
+        "kb": 73
       }
     ]
   },
@@ -200,6 +307,280 @@
         "width": 1200,
         "height": 1800,
         "kb": 84
+      },
+      {
+        "file": "v2/img/radiatorius-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2400,
+        "kb": 94
+      },
+      {
+        "file": "v2/img/radiatorius-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2400,
+        "kb": 143
+      }
+    ]
+  },
+  "rankos": {
+    "original": {
+      "file": "src/img/rankos.jpg",
+      "width": 2000,
+      "height": 2000
+    },
+    "variants": [
+      {
+        "file": "v2/img/rankos-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 480,
+        "kb": 8
+      },
+      {
+        "file": "v2/img/rankos-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 480,
+        "kb": 10
+      },
+      {
+        "file": "v2/img/rankos-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 800,
+        "kb": 14
+      },
+      {
+        "file": "v2/img/rankos-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 800,
+        "kb": 19
+      },
+      {
+        "file": "v2/img/rankos-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 1200,
+        "kb": 23
+      },
+      {
+        "file": "v2/img/rankos-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 1200,
+        "kb": 32
+      },
+      {
+        "file": "v2/img/rankos-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 1600,
+        "kb": 33
+      },
+      {
+        "file": "v2/img/rankos-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 1600,
+        "kb": 47
+      }
+    ]
+  },
+  "siena": {
+    "original": {
+      "file": "src/img/siena.jpg",
+      "width": 2000,
+      "height": 2666
+    },
+    "variants": [
+      {
+        "file": "v2/img/siena-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 640,
+        "kb": 28
+      },
+      {
+        "file": "v2/img/siena-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 640,
+        "kb": 44
+      },
+      {
+        "file": "v2/img/siena-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 1066,
+        "kb": 68
+      },
+      {
+        "file": "v2/img/siena-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 1066,
+        "kb": 106
+      },
+      {
+        "file": "v2/img/siena-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 1600,
+        "kb": 139
+      },
+      {
+        "file": "v2/img/siena-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 1600,
+        "kb": 209
+      },
+      {
+        "file": "v2/img/siena-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2133,
+        "kb": 229
+      },
+      {
+        "file": "v2/img/siena-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2133,
+        "kb": 334
+      }
+    ]
+  },
+  "sifonas": {
+    "original": {
+      "file": "src/img/sifonas.jpg",
+      "width": 2000,
+      "height": 1500
+    },
+    "variants": [
+      {
+        "file": "v2/img/sifonas-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 360,
+        "kb": 6
+      },
+      {
+        "file": "v2/img/sifonas-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 360,
+        "kb": 8
+      },
+      {
+        "file": "v2/img/sifonas-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 600,
+        "kb": 11
+      },
+      {
+        "file": "v2/img/sifonas-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 600,
+        "kb": 14
+      },
+      {
+        "file": "v2/img/sifonas-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 900,
+        "kb": 18
+      },
+      {
+        "file": "v2/img/sifonas-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 900,
+        "kb": 24
+      },
+      {
+        "file": "v2/img/sifonas-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 1200,
+        "kb": 26
+      },
+      {
+        "file": "v2/img/sifonas-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 1200,
+        "kb": 34
+      }
+    ]
+  },
+  "sildytuvas": {
+    "original": {
+      "file": "src/img/sildytuvas.jpg",
+      "width": 2000,
+      "height": 1800
+    },
+    "variants": [
+      {
+        "file": "v2/img/sildytuvas-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 432,
+        "kb": 7
+      },
+      {
+        "file": "v2/img/sildytuvas-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 432,
+        "kb": 9
+      },
+      {
+        "file": "v2/img/sildytuvas-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 720,
+        "kb": 13
+      },
+      {
+        "file": "v2/img/sildytuvas-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 720,
+        "kb": 18
+      },
+      {
+        "file": "v2/img/sildytuvas-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 1080,
+        "kb": 25
+      },
+      {
+        "file": "v2/img/sildytuvas-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 1080,
+        "kb": 33
+      },
+      {
+        "file": "v2/img/sildytuvas-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 1440,
+        "kb": 40
+      },
+      {
+        "file": "v2/img/sildytuvas-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 1440,
+        "kb": 51
       }
     ]
   },
@@ -251,108 +632,20 @@
         "width": 1200,
         "height": 1600,
         "kb": 46
-      }
-    ]
-  },
-  "vamzdziai": {
-    "original": {
-      "file": "src/img/vamzdziai.jpg",
-      "width": 2000,
-      "height": 3000
-    },
-    "variants": [
+      },
       {
-        "file": "v2/img/vamzdziai-480.avif",
+        "file": "v2/img/tualetas-1600.avif",
         "format": "avif",
-        "width": 480,
-        "height": 720,
-        "kb": 18
+        "width": 1600,
+        "height": 2134,
+        "kb": 60
       },
       {
-        "file": "v2/img/vamzdziai-480.webp",
+        "file": "v2/img/tualetas-1600.webp",
         "format": "webp",
-        "width": 480,
-        "height": 720,
-        "kb": 26
-      },
-      {
-        "file": "v2/img/vamzdziai-800.avif",
-        "format": "avif",
-        "width": 800,
-        "height": 1200,
-        "kb": 47
-      },
-      {
-        "file": "v2/img/vamzdziai-800.webp",
-        "format": "webp",
-        "width": 800,
-        "height": 1200,
-        "kb": 70
-      },
-      {
-        "file": "v2/img/vamzdziai-1200.avif",
-        "format": "avif",
-        "width": 1200,
-        "height": 1800,
-        "kb": 101
-      },
-      {
-        "file": "v2/img/vamzdziai-1200.webp",
-        "format": "webp",
-        "width": 1200,
-        "height": 1800,
-        "kb": 162
-      }
-    ]
-  },
-  "virtuve": {
-    "original": {
-      "file": "src/img/virtuve.jpg",
-      "width": 2000,
-      "height": 3000
-    },
-    "variants": [
-      {
-        "file": "v2/img/virtuve-480.avif",
-        "format": "avif",
-        "width": 480,
-        "height": 720,
-        "kb": 11
-      },
-      {
-        "file": "v2/img/virtuve-480.webp",
-        "format": "webp",
-        "width": 480,
-        "height": 720,
-        "kb": 15
-      },
-      {
-        "file": "v2/img/virtuve-800.avif",
-        "format": "avif",
-        "width": 800,
-        "height": 1200,
-        "kb": 22
-      },
-      {
-        "file": "v2/img/virtuve-800.webp",
-        "format": "webp",
-        "width": 800,
-        "height": 1200,
-        "kb": 32
-      },
-      {
-        "file": "v2/img/virtuve-1200.avif",
-        "format": "avif",
-        "width": 1200,
-        "height": 1800,
-        "kb": 45
-      },
-      {
-        "file": "v2/img/virtuve-1200.webp",
-        "format": "webp",
-        "width": 1200,
-        "height": 1800,
-        "kb": 66
+        "width": 1600,
+        "height": 2134,
+        "kb": 72
       }
     ]
   },
@@ -404,6 +697,20 @@
         "width": 1200,
         "height": 1500,
         "kb": 126
+      },
+      {
+        "file": "v2/img/vonia-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2000,
+        "kb": 131
+      },
+      {
+        "file": "v2/img/vonia-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2000,
+        "kb": 199
       }
     ]
   }
