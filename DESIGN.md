@@ -16,16 +16,17 @@
 | Skeletas | paslaugos → gedimai → darbai → 4 žingsniai → DUK → CTA | tas pats | 3 blokai pradžioje, visa kita puslapiuose pagal situaciją |
 | Žymėjimas | „01 / Paslaugos“, mono etiketės | „1 Turiu gedimą“, numeruotos eilutės | jokių sekcijų numerių ir etikečių virš antraščių |
 | Gedimo įrankis | 3 žingsnių vedlys radijo kortelėje | skirtukai + forma šalia | sakinys be žingsnių, atsakymas iškart |
-| Tipografija | Manrope + Inter | Archivo + Figtree | Young Serif + Red Hat Text |
+| Tipografija | Manrope + Inter | Archivo + Figtree | Times New Roman |
 | Judesys | Ken Burns, piešiamos linijos, data-reveal visur | GSAP reveal visur | tęstinumas: tas pats objektas keičia būseną |
 
 ## Business functionality
 | Feature | Behaviour | Data | Test tag |
 |---|---|---|---|
-| Sakinio rinkiklis | gedimas × vieta → sakinys, skubumas, ką daryti, veiksmas (skambinti / rašyti / planuoti); būsena URL | `v2/js/faults.js` | @selector |
+| Sakinio rinkiklis | gedimas × vieta → sakinys, pirmas žingsnis, ko nedaryti (nuo 600 px), veiksmas (skambinti / rašyti / planuoti); būsena URL | `v2/js/faults.js` | @selector |
 | Gedimo forma | trumpa, užpildoma iš rinkiklio | mailto juodraštis + kopijavimas | @fault-form |
 | Darbų sąrašas | pažymėti darbai kaupiasi ir patenka į įrengimo formą | sessionStorage | @work-list |
 | Įrengimo forma | išsamesnė, reikia bent vieno darbo arba aprašymo | mailto juodraštis + kopijavimas | @plan-form |
+| Darbų pavyzdžiai | 3 pradžioje, visi `darbai.html`; kiekvienas veda į tinkamą įrengimo skiltį | `src/works.mjs` [DEMO] | @works |
 | Navigacija | meniu, mobilus meniu, inkarai | – | @navigation |
 
 Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsiųstas“.
@@ -35,7 +36,7 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 - Signatūra: sakinio rinkiklis. Klausimas, į kurį atsako: „Ar skambinti dabar, ir ką daryti, kol lauksiu?“
 - Formos kalba: **alkūnė** – vienas didelis ketvirčio apskritimo kampas (vamzdžio posūkis, praustuvo kraštas). Kiekviena nuotrauka ir lapas turi tik vieną tokį kampą, kiti statūs.
 - Skubu / planuoju atskirta puslapiais, spalva ir veiksmu: skubu – tamsus lapas ir skambutis; planuoju – šviesus lapas ir darbų sąrašas.
-- Registras: kreminis fonas kartojasi daug kur, čia jo prašo užduotis; skiriasi be žemiško akcento (jūrinė + glazūra + rausva keramika). Photo→cover perėjimo (ATOKIAI) nenaudojame. Serif – sunkus, mažo kontrasto, ne „editorial“ plonas.
+- Registras: kreminis fonas kartojasi daug kur, čia jo prašo užduotis; skiriasi be žemiško akcento (jūrinė + glazūra + rausva keramika). Photo→cover perėjimo (ATOKIAI) nenaudojame.
 
 ## Tokens
 | Token | Value | Note |
@@ -45,13 +46,13 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 | --ink-2 | #3F5F60 | antrinis tekstas (≥5:1) |
 | --glaz | #CFE2DC | „gali palaukti“ lapas |
 | --rausva | #F2C3AD | CTA ant jūrinės, pasirinkimas |
-| Display / body | Young Serif / Red Hat Text (kintamas) | latin-ext |
+| Display / body | Times New Roman; „Android“ – Tinos (tie patys matmenys) | užsakovo pasirinkimas |
 | Alkūnė | clamp(72px, 13vw, 200px) | vienas kampas |
 
 ## Art direction
 - Nuotraukos: tikros patalpos dienos šviesoje, be darbuotojų klišės: varinis čiaupas, rausvas praustuvas, siauras tualetas, radiatorius prie žalios sienos, variniai vamzdžiai atidengtoje sienoje. 4:5 vertikalios, fokusas – mazgas, apie kurį kalbama.
 - Kompozicija: 12 kolonų; kairė nuotrauka kraštinė, lapas perdengia. Tekstas niekur necentruojamas.
-- Pirmas mobilus ekranas: H1, ką darome ir kur, „Skambinti“, pirmi pasirinkimai.
+- Visas hero (klausimas, gedimas, vieta, atsakymas, veiksmas) telpa be slinkimo nuo 360×640 iki 1920×950. Nuotrauka užima likusią vietą. Ilgesni patarimai – `gedimai.html`.
 
 ## Motion plan (principas: objektas keičia būseną, niekas „neįskrenda“)
 | Animation | Purpose | Trigger | Tool | Reduced motion |
@@ -65,7 +66,7 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 | Darbas įsideda į sąrašą, kiti pasislenka | grįžtamasis ryšys | pažymėjimas | WAAPI FLIP | iškart |
 
 ## Pages
-- `index.html` – hero su rinkikliu; planuojami darbai (asimetrinė nuotraukų pora); kaina trumpai.
+- `index.html` – hero su rinkikliu; darbų pavyzdžiai; įrengimas ir kaina trumpai. `darbai.html` – 6 pavyzdžiai.
 - `gedimai.html` – užsukti vandenį, 5 gedimai, trumpa forma. `irengimas.html` – 4 sritys su darbais, sąrašas, forma.
 - `kaina.html` – nuo ko priklauso, medžiagos, terminai, įmonėms. `kontaktai.html`, `privatumo-politika.html`, `404.html`.
 - Šaltinis: `src/pages.mjs` + `src/layout.mjs` → `npm run build` → `v2/`. Įmonės duomenys: `src/company.mjs`.
@@ -73,4 +74,5 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 ## Decisions log
 - 2026-12-06 – v2 aplanke `v2/`, ne vietoje v1 – užsakovas prašė išsaugoti dabartinę.
 - 2026-12-06 – koncepcija fiksuota iš detalios užduoties, be antro eskizo.
-- 2026-12-06 – be DUK, atsiliepimų, darbų galerijos, 4 žingsnių: kartojasi registre, o tikrų objektų nėra.
+- 2026-12-06 – be DUK, atsiliepimų, 4 žingsnių: kartojasi registre.
+- 2026-12-07 – užsakovo prašymu: hero viename ekrane, darbų pavyzdžių skiltis [DEMO], šriftas Times New Roman.

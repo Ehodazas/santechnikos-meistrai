@@ -85,10 +85,8 @@ if (hero) {
     setSentence(f, p);
     if (!$(`img[src*="${places[p].photo}-"]`, photo.lastElementChild)) setPhoto(p); else photoTurn++;
 
-    $('[data-steps]', hero).replaceChildren(...[f.first[p], ...f.steps].map(s => Object.assign(document.createElement('li'), { textContent: s })));
+    $('[data-step]', hero).textContent = f.first[p];
     $('[data-avoid]', hero).textContent = f.avoid;
-    $('[data-verdict]', hero).textContent = level.verdict;
-    $('[data-note]', hero).textContent = level.note;
 
     const call = { href: `tel:${hero.dataset.tel}`, text: `Skambinti ${hero.dataset.phone}` };
     const write = { href: `gedimai.html${q}#forma`, text: 'Palikti užklausą' };

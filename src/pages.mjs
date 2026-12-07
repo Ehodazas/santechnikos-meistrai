@@ -1,6 +1,7 @@
 import { company as c } from './company.mjs';
 import { pic, callBtn, demo } from './layout.mjs';
 import { faults, places, levels } from '../v2/js/faults.js';
+import { works } from './works.mjs';
 
 const radio = (name, value, label, checked, extra = '') =>
   `<label class="opt${extra}"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
@@ -36,45 +37,35 @@ const result = `
 const f0 = faults[0], p0 = 'virtuveje';
 const home = `
     <div class="hero" data-level="${f0.level}" data-selector data-tel="${c.phoneHref}" data-phone="${c.phone}">
-      <div class="hero-photo" data-photo data-animate>${pic(places[p0].photo, places[p0].alt, '(min-width: 900px) 46vw, 100vw', { eager: true })}</div>
       <div class="hero-ask">
         <h1>Kas nutiko namuose?</h1>
         <p class="lead">Santechnikas butams, namams ir patalpoms. <span class="nb">${c.area}${demo}</span> <span class="nb">${c.hours}${demo}</span></p>
-        ${callBtn('primary-cta')}
         <form data-testid="selector">
           <fieldset>
-            <legend>Pasirinkite, ir pasakysime, ką daryti</legend>
-            <div class="opts">
+            <legend class="sr">Kas nutiko</legend>
+            <div class="opts what">
               ${faults.map(f => radio('gedimas', f.id, f.option, f === f0, f.level === 'planas' ? ' later' : '')).join('\n              ')}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="sr">Kurioje vietoje</legend>
+            <div class="opts small where-opts">
+              ${Object.entries(places).map(([id, p]) => radio('vieta', id, p.short || p.label, id === p0)).join('\n              ')}
             </div>
           </fieldset>
         </form>
       </div>
+      <div class="hero-photo" data-photo data-animate>${pic(places[p0].photo, places[p0].alt, '(min-width: 900px) 42vw, 100vw', { eager: true })}</div>
       <section class="sheet" data-testid="answer" data-animate aria-labelledby="sakinys">
-        <div class="sheet-say">
-          <h2 class="sentence" id="sakinys" data-testid="sentence"><span class="roll" data-word="place"><span>${places[p0].label}</span></span> <span class="roll" data-word="fault"><span>${f0.phrase}</span></span></h2>
-          <form>
-            <fieldset>
-              <legend>Pakeisti vietą</legend>
-              <div class="opts small">
-                ${Object.entries(places).map(([id, p]) => radio('vieta', id, p.label, id === p0)).join('\n                ')}
-              </div>
-            </fieldset>
-          </form>
-        </div>
+        <h2 class="sentence" id="sakinys" data-testid="sentence"><span class="roll" data-word="place"><span>${places[p0].label}</span></span> <span class="roll" data-word="fault"><span>${f0.phrase}</span></span></h2>
         <div class="sheet-do">
           <div data-swap>
-            <ul data-steps>
-              ${[f0.first[p0], ...f0.steps].map(s => `<li>${s}</li>`).join('\n              ')}
-            </ul>
+            <p class="step" data-step>${f0.first[p0]}</p>
             <p class="avoid" data-avoid>${f0.avoid}</p>
           </div>
-          <div class="verdict">
-            <p><strong data-verdict>${levels[f0.level].verdict}</strong> <span data-note>${levels[f0.level].note}</span></p>
-            <div class="row">
-              <a class="btn" data-testid="answer-main" data-main href="tel:${c.phoneHref}">Skambinti ${c.phone}</a>
-              <a class="link" data-testid="answer-more" data-more href="gedimai.html?gedimas=${f0.id}&amp;vieta=${p0}#forma">Palikti užklausą</a>
-            </div>
+          <div class="row">
+            <a class="btn" data-testid="answer-main" data-main href="tel:${c.phoneHref}">Skambinti ${c.phone}</a>
+            <a class="link" data-testid="answer-more" data-more href="gedimai.html?gedimas=${f0.id}&amp;vieta=${p0}#forma">Palikti užklausą</a>
           </div>
         </div>
         <p class="sr" role="status" data-status></p>
@@ -82,27 +73,45 @@ const home = `
       <noscript><p class="noscript">Patarimus visiems gedimams rasite puslapyje <a href="gedimai.html">Gedimai</a>.</p></noscript>
     </div>
 
-    <section class="plan-spread">
-      <div class="ps-text">
+    <section class="works-home" data-testid="works-home">
+      <div class="wh-text">
+        <h2>Darbų pavyzdžiai${demo}</h2>
+        <p>Kas buvo, ką padarėme ir kaip atrodo dabar.</p>
+        <a class="link" href="darbai.html">Visi darbų pavyzdžiai</a>
+      </div>
+      ${works.slice(0, 3).map((w, i) => `<a class="wh wh-${i + 1}" href="darbai.html#${w.photo}"><span class="elbow">${pic(w.photo, w.alt, i ? '(min-width: 900px) 30vw, 60vw' : '(min-width: 900px) 48vw, 88vw')}</span><span class="cap">${w.title}</span><span class="wh-did">${w.did}</span></a>`).join('\n      ')}
+    </section>
+
+    <div class="home-end">
+      <section>
         <h2>Ne gedimas, o nauja vonia?</h2>
         <p>Susižymėkite, ką norite įrengti, ir gausite pasiūlymą pagal tikslų darbų sąrašą.</p>
         <a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a>
-      </div>
-      <a class="ps-a" href="irengimas.html#vonia"><span class="elbow">${pic('dusas', 'Dušas su raštuotomis smėlio spalvos plytelėmis', '(min-width: 900px) 48vw, 88vw')}</span><span class="cap">Vonia ir tualetas</span></a>
-      <a class="ps-b" href="irengimas.html#virtuve"><span class="elbow">${pic('plautuve', 'Balta virtuvės plautuvė ant medinio stalviršio', '(min-width: 900px) 26vw, 60vw')}</span><span class="cap">Virtuvė</span></a>
-      <ul class="ps-more">
-        <li><a href="irengimas.html#sildymas">Šildymas ir karštas vanduo</a></li>
-        <li><a href="irengimas.html#vamzdynas">Vamzdynai</a></li>
-      </ul>
-    </section>
-
-    <section class="price-note">
-      <h2>Kainą sutariame prieš pradėdami</h2>
-      <div>
-        <p>Fiksuotų kainų neskelbiame: du iš pažiūros vienodi darbai gali labai skirtis. Pamatę nuotraukas ar vietą, įvardijame darbus, medžiagas ir kainą. Jei paaiškėja, kad reikia daugiau, pirma pasitariame.</p>
+      </section>
+      <section>
+        <h2>Kainą sutariame prieš pradėdami</h2>
+        <p>Pamatę nuotraukas ar vietą, įvardijame darbus, medžiagas ir kainą. Jei paaiškėja, kad reikia daugiau, pirma pasitariame.</p>
         <a class="link" href="kaina.html">Nuo ko priklauso kaina</a>
-      </div>
-    </section>`;
+      </section>
+    </div>`;
+
+/* ---------- Darbai ---------- */
+const darbai = `
+    <div class="plan-head">
+      <h1>Darbų pavyzdžiai</h1>
+      <p class="lead">${c.demo ? 'Svetainė demonstracinė: darbai išgalvoti, nuotraukos iliustracinės. Čia bus tikri įmonės objektai.' : 'Kas buvo, ką padarėme ir kaip atrodo dabar.'}</p>
+    </div>
+    <div class="works">
+      ${works.map((w, i) => `<article class="work-item" id="${w.photo}" data-testid="work-item">
+        <div class="elbow">${pic(w.photo, w.alt, '(min-width: 900px) 46vw, 88vw', { eager: i === 0 })}</div>
+        <div class="wi-text">
+          <h2>${w.title}${demo}</h2>
+          <p>${w.place}</p>
+          <dl><div><dt>Kas buvo</dt><dd>${w.was}</dd></div><div><dt>Ką padarėme</dt><dd>${w.did}</dd></div></dl>
+          <a class="link" href="irengimas.html#${w.link}">Reikia panašaus darbo</a>
+        </div>
+      </article>`).join('\n      ')}
+    </div>`;
 
 /* ---------- Gedimai ---------- */
 const real = faults.filter(f => f.level !== 'planas');
@@ -292,6 +301,7 @@ export const pages = [
   { file: 'index.html', title: 'Santechnikas Vilniuje: gedimai ir įrengimas', description: 'Bėga vanduo, užsikimšo ar nešyla? Pasirinkite, kas nutiko, ir sužinokite, ką daryti dabar ir ar skambinti santechnikui.', body: home, ld },
   { file: 'gedimai.html', title: 'Santechnikos gedimai: ką daryti' + brand, description: 'Kur užsukti vandenį ir ką daryti, kai bėga vanduo, užsikimšo kanalizacija, nešyla radiatorius ar nusilpo vandens srovė.', body: gedimai },
   { file: 'irengimas.html', title: 'Santechnikos įrengimas' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbai. Pažymėkite, ką norite įrengti, ir gaukite pasiūlymą pagal darbų sąrašą.', body: irengimas, ogImage: 'vonia-1200.webp' },
+  { file: 'darbai.html', title: 'Santechnikos darbų pavyzdžiai' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbų pavyzdžiai: kas buvo prieš darbus ir kas padaryta.', body: darbai, ogImage: 'dusas-1200.webp' },
   { file: 'kaina.html', title: 'Santechniko darbų kaina' + brand, description: 'Nuo ko priklauso santechnikos darbų kaina, kas perka medžiagas ir kokios nuotraukos padeda greičiau gauti pasiūlymą.', body: kaina, ogImage: 'ciaupas-1200.webp' },
   { file: 'kontaktai.html', title: 'Kontaktai' + brand, description: 'Santechnikos meistrų telefonas, el. paštas, darbo laikas ir aptarnaujama teritorija. Praneškite apie gedimą ar planuojamus darbus.', body: kontaktai, ogImage: 'tualetas-1200.webp' },
   { file: 'privatumo-politika.html', title: 'Privatumo politika' + brand, description: 'Kokius duomenis gauname, kai kreipiatės dėl santechnikos gedimo ar darbų, kam juos naudojame ir kiek laiko saugome.', body: privatumas },

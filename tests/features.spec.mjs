@@ -1,7 +1,7 @@
 // Funkcijų testai pagal DESIGN.md „Business functionality“.
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { faults, places, levels, sentence } from '../v2/js/faults.js';
+import { faults, places, sentence } from '../v2/js/faults.js';
 
 const { pages: PAGES } = JSON.parse(readFileSync('qa.config.json', 'utf8'));
 
@@ -30,8 +30,7 @@ test.describe('sakinio rinkiklis @selector', () => {
       for (const p of f.places) {
         await opt(page, 'vieta', p).check();
         await expect(page.getByTestId('sentence')).toHaveText(sentence(f, p));
-        await expect(answer.locator('[data-steps] li')).toHaveText([f.first[p], ...f.steps]);
-        await expect(answer).toContainText(levels[f.level].verdict);
+        await expect(answer.locator('[data-step]')).toHaveText(f.first[p]);
         await expect(page.locator('.hero-photo img').last()).toHaveAttribute('src', `img/${places[p].photo}-800.webp`);
         const main = page.getByTestId('answer-main'), more = page.getByTestId('answer-more');
         const form = `gedimai.html?gedimas=${f.id}&vieta=${p}#forma`;
@@ -41,6 +40,26 @@ test.describe('sakinio rinkiklis @selector', () => {
       }
     }
   });
+
+  for (const [width, height] of [[360, 640], [390, 664], [412, 780], [768, 1024], [1024, 700], [1366, 650], [1440, 900], [1920, 950]]) {
+    test(`${width}×${height}: visas hero telpa be slinkimo`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'dydis nustatomas teste');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height });
+      await page.goto('./');
+      const over = [];
+      for (const f of faults) for (const p of f.places) {
+        await opt(page, 'gedimas', f.id).evaluate(n => n.click());
+        await opt(page, 'vieta', p).evaluate(n => n.click());
+        const r = await page.evaluate(() => {
+          const ask = document.querySelector('.hero-ask'), sheet = document.querySelector('.sheet');
+          return [Math.round(sheet.getBoundingClientRect().bottom - innerHeight), ask.scrollHeight - ask.clientHeight, sheet.scrollHeight - sheet.clientHeight, Math.round(document.querySelector('.hero-ask form').getBoundingClientRect().bottom - sheet.getBoundingClientRect().top)];
+        });
+        if (r.some(n => n > 1)) over.push([f.id, p, ...r].join(' '));
+      }
+      expect(over).toEqual([]);
+    });
+  }
 
   test('netinkama vieta pakeičiama tinkama', async ({ page }) => {
     await page.goto('./');
@@ -61,12 +80,12 @@ test.describe('sakinio rinkiklis @selector', () => {
 
   test('keičiant vietą mygtukai nepašoka', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const width of [412, 768]) {
+    for (const width of [412, 768, 1024, 1366]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('./');
-      const height = () => page.getByTestId('sentence').evaluate(n => Math.round(n.getBoundingClientRect().height));
-      const before = await height();
-      for (const p of ['vonioje', 'tualete', 'kitur']) { await opt(page, 'vieta', p).check(); expect(await height()).toBe(before); }
+      const top = () => opt(page, 'vieta', 'virtuveje').evaluate(n => Math.round(n.getBoundingClientRect().top + scrollY));
+      const before = await top();
+      for (const p of ['vonioje', 'tualete', 'kitur']) { await opt(page, 'vieta', p).check(); expect(await top()).toBe(before); }
     }
   });
 
@@ -263,6 +282,20 @@ test.describe('nuorodos ir pločiai @navigation', () => {
       }
     });
   }
+});
+
+test.describe('darbų pavyzdžiai @works', () => {
+  test('pradžia veda į konkretų darbą, darbas – į tinkamą įrengimo skiltį', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.getByTestId('works-home').locator('.wh')).toHaveCount(3);
+    await page.getByTestId('works-home').getByRole('link', { name: /Plautuvė naujame/ }).click();
+    await expect(page).toHaveURL(/darbai\.html#plautuve$/);
+    const item = page.locator('#plautuve');
+    await expect(item).toBeInViewport();
+    await expect(item).toContainText('[DEMO]');
+    await item.getByRole('link', { name: 'Reikia panašaus darbo' }).click();
+    await expect(page).toHaveURL(/irengimas\.html#virtuve$/);
+  });
 });
 
 test.describe('judesys @reduced-motion', () => {

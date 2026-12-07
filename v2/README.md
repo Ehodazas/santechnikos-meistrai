@@ -10,6 +10,7 @@ HTML failai čia sugeneruoti: keiskite šaltinius, ne juos.
 | Telefonas, el. paštas, darbo laikas, teritorija, rekvizitai, svetainės adresas | `src/company.mjs` |
 | Puslapių tekstai ir meta aprašymai | `src/pages.mjs` |
 | Antraštė, poraštė, `<head>` | `src/layout.mjs` |
+| Darbų pavyzdžiai | `src/works.mjs` |
 | Gedimai, vietos, pirmi žingsniai, skubumas | `v2/js/faults.js` |
 | Išvaizda | `v2/css/site.css` |
 | Elgsena | `v2/js/main.js` |
@@ -20,7 +21,7 @@ Po pakeitimų paleiskite `npm run build`.
 
 1. `src/company.mjs` įrašykite tikrus duomenis ir nustatykite `demo: false`: dings žymos [DEMO].
 2. Peržiūrėkite privatumo politiką ir paslaugų sąrašą su įmone.
-3. Pakeiskite iliustracines nuotraukas tikromis.
+3. Pakeiskite iliustracines nuotraukas ir išgalvotus darbų pavyzdžius tikrais.
 4. Formos tik paruošia laišką lankytojo el. pašto programoje. Norint siųsti tiesiai, reikia formų paslaugos arba serverio, ir tada reikia atnaujinti privatumo politiką bei CSP.
 
 ## Komandos
@@ -45,4 +46,4 @@ Nuotraukos iš „Unsplash“ (Unsplash License), originalai `src/img/` į Git n
 | dusas | 1643949700446-7905f6e08b33 |
 | ciaupas | 1706622710966-331f0d5127e5 |
 
-Šriftai „Young Serif“ ir „Red Hat Text“: SIL Open Font License 1.1.
+Šriftas – įrenginyje esantis „Times New Roman“. Kur jo nėra („Android“), naudojamas tų pačių matmenų „Tinos“ (SIL Open Font License 1.1).

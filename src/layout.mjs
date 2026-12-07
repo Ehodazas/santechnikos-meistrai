@@ -17,6 +17,7 @@ export const callBtn = (testid = '') =>
 const nav = [
   ['gedimai.html', 'Gedimai'],
   ['irengimas.html', 'Įrengimas'],
+  ['darbai.html', 'Darbai'],
   ['kaina.html', 'Kaina'],
   ['kontaktai.html', 'Kontaktai'],
 ];
@@ -43,8 +44,6 @@ export function page({ file, title, description, body, v, noindex = false, ogIma
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${c.siteUrl}img/${ogImage}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=${v}">
   <script type="module" src="js/main.js?v=${v}"></script>${ld}
 </head>
