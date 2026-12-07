@@ -1,13 +1,13 @@
 {
   "mode": "demo",
   "basePath": "/santechnikos-meistrai/v2/",
-  "pages": ["", "gedimai.html", "irengimas.html", "darbai.html", "kaina.html", "kontaktai.html", "privatumo-politika.html"],
-  "requiredFeatures": ["@navigation", "@selector", "@fault-form", "@work-list", "@plan-form", "@works", "@a11y", "@cta", "@reduced-motion"],
+  "pages": ["", "paslaugos.html", "vandens-nuotekio-salinimas.html", "kanalizacijos-atkimsimas.html", "santechnikos-prietaisu-montavimas.html", "sildymo-sistemu-darbai.html", "vandens-sildytuvu-montavimas.html", "vamzdynu-keitimas.html", "apie.html", "gedimai.html", "irengimas.html", "darbai.html", "kaina.html", "kontaktai.html", "privatumo-politika.html"],
+  "requiredFeatures": ["@navigation", "@selector", "@fault-form", "@work-list", "@plan-form", "@works", "@services", "@faq", "@chat", "@a11y", "@cta", "@reduced-motion"],
   "integrationFeatures": [],
   "preview": { "build": "npm run build", "serve": "node scripts/serve.mjs v2 4187", "url": "http://127.0.0.1:4187" },
   "lighthouseMin": { "performance": 90, "accessibility": 95, "best-practices": 95, "seo": 90 },
   "sourceDirs": ["v2"],
-  "primaryCta": { "selector": "[data-testid=primary-cta], [data-testid=answer-main]", "pages": ["", "gedimai.html"], "dismiss": null },
+  "primaryCta": { "selector": "[data-testid=primary-cta], [data-testid=answer-main]", "pages": ["", "gedimai.html", "santechnikos-prietaisu-montavimas.html"], "dismiss": null },
   "a11y": { "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "disableRules": [], "exclude": [] },
   "seo": { "lang": "lt", "langOverrides": {}, "indexing": "public", "localBusiness": "Plumber", "siteUrl": "https://ehodazas.github.io/santechnikos-meistrai/v2/" },
   "images": { "src": "src/img", "out": "v2/img", "widths": [480, 800, 1200] }

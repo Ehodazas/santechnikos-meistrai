@@ -1,7 +1,8 @@
 import { company as c } from './company.mjs';
-import { pic, callBtn, demo } from './layout.mjs';
+import { pic, callBtn, chat, demo } from './layout.mjs';
 import { faults, places, levels } from '../v2/js/faults.js';
 import { works } from './works.mjs';
+import { services } from './services.mjs';
 
 const radio = (name, value, label, checked, extra = '') =>
   `<label class="opt${extra}"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
@@ -82,16 +83,28 @@ const home = `
       ${works.slice(0, 3).map((w, i) => `<a class="wh wh-${i + 1}" href="darbai.html#${w.photo}"><span class="elbow">${pic(w.photo, w.alt, i ? '(min-width: 900px) 30vw, 60vw' : '(min-width: 900px) 48vw, 88vw')}</span><span class="cap">${w.title}</span><span class="wh-did">${w.did}</span></a>`).join('\n      ')}
     </section>
 
+    <section class="who">
+      <h2>Kas pas jus atvyks</h2>
+      <div>
+        <p class="who-say">Esu ${c.master.name}${demo}, santechniku dirbu nuo ${c.master.since}${demo} Prieš darbą pasakau kainą, po darbo parodau, ką pakeičiau.</p>
+        <dl>
+          <div><dt>Garantija darbams</dt><dd>${c.warranty}${demo}</dd></div>
+          <div><dt>Dokumentai</dt><dd>Sąskaita ir atliktų darbų sąrašas${demo}</dd></div>
+        </dl>
+        <a class="link" href="apie.html">Garantija ir dažni klausimai</a>
+      </div>
+    </section>
+
     <div class="home-end">
       <section>
         <h2>Ne gedimas, o nauja vonia?</h2>
         <p>Susižymėkite, ką norite įrengti, ir gausite pasiūlymą pagal tikslų darbų sąrašą.</p>
-        <a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a>
+        <div class="row"><a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a><a class="link" href="paslaugos.html">Visos paslaugos</a></div>
       </section>
       <section>
         <h2>Kainą sutariame prieš pradėdami</h2>
         <p>Pamatę nuotraukas ar vietą, įvardijame darbus, medžiagas ir kainą. Jei paaiškėja, kad reikia daugiau, pirma pasitariame.</p>
-        <a class="link" href="kaina.html">Nuo ko priklauso kaina</a>
+        <a class="link" href="kaina.html">Kainos ir nuo ko jos priklauso</a>
       </section>
     </div>`;
 
@@ -219,12 +232,77 @@ const irengimas = `
       </div>
     </section>`;
 
+/* ---------- Paslaugos ---------- */
+const priceTable = (rows, caption) => `<table class="prices"><caption>${caption}${demo}</caption><thead class="sr"><tr><th scope="col">Darbas</th><th scope="col">Kaina</th></tr></thead><tbody>${rows.map(([w, p]) => `<tr><th scope="row">${w}</th><td>${p}</td></tr>`).join('')}</tbody></table>`;
+const paslaugos = `
+    <div class="plan-head">
+      <h1>Santechnikos paslaugos</h1>
+      <p class="lead">Nuo lašančio čiaupo iki viso buto vamzdyno. Jei nerandate savo darbo, paskambinkite ir paklauskite.</p>
+    </div>
+    <ul class="services">
+      ${services.map(s => `<li><a href="${s.file}"><strong>${s.title}</strong><span>${s.lead}</span></a></li>`).join('\n      ')}
+    </ul>
+    <section class="for-firms">
+      <h2>Bendrijoms ir įmonėms${demo}</h2>
+      <p>Keičiame stovus, tvarkome bendro naudojimo vamzdynus, prižiūrime biurų ir prekybos patalpų santechniką. Darbų laiką deriname taip, kad netrukdytume gyventojams ar klientams.</p>
+      <a class="link" href="kontaktai.html">Aptarti objektą</a>
+    </section>`;
+
+const service = s => `
+    <article class="service">
+      <div class="sv-head">
+        <p><a class="link" href="paslaugos.html">Visos paslaugos</a></p>
+        <h1>${s.title}</h1>
+        <p class="lead">${s.lead}</p>
+        <div class="row">${callBtn('primary-cta')}<a class="link" href="${s.go[0]}">${s.go[1]}</a></div>
+      </div>
+      <div class="sv-photo elbow-still">${pic(s.photo, s.alt, '(min-width: 900px) 42vw, 100vw', { eager: true })}</div>
+      <section class="sv-when"><h2>Kada kreiptis</h2><ul>${s.when.map(t => `<li>${t}</li>`).join('')}</ul></section>
+      <section class="sv-does"><h2>Ką padarome</h2><ol>${s.does.map(t => `<li>${t}</li>`).join('')}</ol></section>
+      <p class="sv-note">${s.note}</p>
+      <div class="sv-price">${priceTable(s.prices, 'Orientacinės kainos be medžiagų')}<a class="link" href="kaina.html">Nuo ko priklauso kaina</a></div>
+    </article>`;
+
+/* ---------- Apie ---------- */
+const faq = [
+  ['Ar suteikiate garantiją?', `Taip, atliktiems darbams ${c.warranty}. Prietaisams ir detalėms galioja gamintojo garantija. Jei sumontuota jungtis praleidžia, atvykstame ir sutvarkome nemokamai.`],
+  ['Ar išrašote sąskaitą?', 'Taip, ir gyventojams, ir įmonėms. Joje darbai ir medžiagos surašyti atskirai.'],
+  ['Ar kaina gali pasikeisti darbų metu?', 'Tik jums sutikus. Jei atidarius sieną ar išmontavus prietaisą paaiškėja, kad reikia daugiau, sustojame ir suderiname naują kainą.'],
+  ['Ar galiu medžiagas nusipirkti pats?', 'Galite. Prieš pirkdami atsiųskite modelį, kad patikrintume, ar tiks prie jūsų išvadų. Jūsų pirktoms dalims garantiją suteikia pardavėjas, ne mes.'],
+  ['Ar dirbate vakarais ir savaitgaliais?', `Darbo laikas: ${c.hours} Dėl kito laiko paskambinkite, ir pasakysime, ar galime.`],
+  ['Ar sutvarkote po savęs?', 'Taip. Išsinešame senas detales ir pakuotes, nušluostome darbo vietą. Dėl didelių prietaisų, pavyzdžiui, vonios, išvežimo susitariame iš anksto.'],
+];
+const apie = `
+    <div class="about">
+      <div class="ab-head">
+        <h1>Apie mus</h1>
+        <p class="who-say">Esu ${c.master.name}${demo}, santechniku dirbu nuo ${c.master.since}${demo}</p>
+        <p>Atvykstu pats, todėl su tuo pačiu žmogumi kalbatės ir telefonu, ir prie atidarytos sienos. Didesniems darbams pasitelkiu kolegą.${demo}</p>
+        ${callBtn()}
+      </div>
+      <section class="ab-facts">
+        <h2>Ką gaunate po darbo</h2>
+        <dl>
+          <div><dt>Garantija</dt><dd>${c.warranty} atliktiems darbams${demo}</dd></div>
+          <div><dt>Sąskaita</dt><dd>Darbai ir medžiagos atskirai${demo}</dd></div>
+          <div><dt>Nuotraukos</dt><dd>Kur eina vamzdžiai, kol siena dar atvira${demo}</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section class="faq" id="klausimai" data-testid="faq">
+      <h2>Dažni klausimai${demo}</h2>
+      <div>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n      ')}</div>
+    </section>`;
+
 /* ---------- Kaina ---------- */
 const kaina = `
     <article class="price">
-      <h1>Nuo ko priklauso kaina</h1>
+      <h1>Kainos ir nuo ko jos priklauso</h1>
       <div class="price-photo">${pic('ciaupas', 'Ranka atsuka varinį čiaupą', '(min-width: 900px) 58vw, 100vw', { eager: true })}</div>
-      <p class="lead">Kainą įvardijame, kai žinome, ką reikia padaryti. Darbus pradedame tik jums pritarus.</p>
+      <p class="lead">Tikslią kainą įvardijame, kai žinome, ką reikia padaryti. Darbus pradedame tik jums pritarus.</p>
+      <div class="price-list">
+        ${priceTable(services.flatMap(s => s.prices).filter(([, p]) => p.startsWith('nuo')), 'Orientacinės kainos be medžiagų')}
+      </div>
       <div class="factors">
         <section><h2>Kaip prieinama prie vamzdžių</h2><p>Jungtis spintelėje po plautuve ir jungtis už plytelių yra du skirtingi darbai, nors detalė ta pati.</p></section>
         <section><h2>Kas jau yra vietoje</h2><p>Nauji prietaisai ne visada tinka prie senų išvadų. Kartais užtenka perėjimo, kartais tenka keisti atkarpą.</p></section>
@@ -238,7 +316,7 @@ const kaina = `
           <li>Prietaiso modelis arba nuoroda, jei jau išsirinkote.</li>
           <li>Namo metai ir ar vamzdžiai kada nors keisti.</li>
         </ul>
-        <p>Dirbame ir su įmonėmis. Dėl sąskaitų ir darbų laiko susitariame atskirai.</p>
+        <p>Dirbame ir su įmonėmis bei bendrijomis. Dėl darbų laiko susitariame atskirai.</p>
         <div class="row"><a class="btn" href="irengimas.html">Susidėti darbų sąrašą</a><a class="link" href="gedimai.html#forma">Pranešti apie gedimą</a></div>
       </section>
     </article>`;
@@ -250,6 +328,7 @@ const kontaktai = `
       <div class="contact-body">
         <h1>Kontaktai</h1>
         <p><a class="big-tel" href="tel:${c.phoneHref}">${c.phone}</a>${demo}</p>
+        <div><p>Gedimo nuotrauką patogiausia atsiųsti žinute.</p><div class="row">${chat}</div></div>
         <dl>
           <div><dt>Darbo laikas</dt><dd>${c.hours}${demo}</dd></div>
           <div><dt>Teritorija</dt><dd>${c.area}${demo} Jei esate toliau, paskambinkite: pasakysime, ar galime atvykti.</dd></div>
@@ -279,11 +358,12 @@ const privatumas = `
       <p>Ne ilgiau kaip 12 mėnesių nuo paskutinio bendravimo${demo}, nebent įstatymai reikalauja ilgiau, pavyzdžiui, buhalterinius dokumentus.</p>
       <h2>Kam perduodame</h2>
       <p>Duomenų neparduodame. Juos gali matyti tik paslaugų teikėjai, be kurių negalime dirbti, pavyzdžiui, el. pašto paslaugos teikėjas, ir institucijos, kai to reikalauja įstatymai.</p>
+      <p>Jei rašote per „WhatsApp“ ar „Viber“, jūsų žinutes ir numerį pagal savo taisykles tvarko ir šios programos.</p>
       <h2>Slapukai ir kitos svetainės</h2>
       <p>Analitikos ir reklamos slapukų nėra. Šriftai, nuotraukos ir programinis kodas laikomi šioje svetainėje. Svetainė talpinama „GitHub Pages“, todėl jos serveriai mato jūsų IP adresą.</p>
       <h2>Jūsų teisės</h2>
       <p>Galite susipažinti su savo duomenimis, juos ištaisyti, ištrinti, apriboti jų tvarkymą, atšaukti sutikimą ir pateikti skundą Valstybinei duomenų apsaugos inspekcijai (<a href="https://vdai.lrv.lt/">vdai.lrv.lt</a>).</p>
-      <p>Atnaujinta 2026-12-06.</p>
+      <p>Atnaujinta 2026-12-07.</p>
     </article>`;
 
 const notFound = `
@@ -299,10 +379,13 @@ const ld = `
 const brand = ' | Santechnikos meistrai';
 export const pages = [
   { file: 'index.html', title: 'Santechnikas Vilniuje: gedimai ir įrengimas', description: 'Bėga vanduo, užsikimšo ar nešyla? Pasirinkite, kas nutiko, ir sužinokite, ką daryti dabar ir ar skambinti santechnikui.', body: home, ld },
+  { file: 'paslaugos.html', title: 'Santechnikos paslaugos Vilniuje' + brand, description: 'Nuotėkių šalinimas, kanalizacijos atkimšimas, prietaisų montavimas, šildymo, vandens šildytuvų ir vamzdynų darbai Vilniuje.', body: paslaugos },
+  ...services.map(s => ({ file: s.file, title: `${s.title} Vilniuje` + brand, description: s.description, body: service(s), ogImage: `${s.photo}-1200.webp` })),
+  { file: 'apie.html', title: 'Apie mus, garantija ir klausimai' + brand, description: 'Kas atvyks, kokia garantija darbams, kokius dokumentus gausite ir atsakymai į dažnus klausimus apie santechniko darbus.', body: apie },
   { file: 'gedimai.html', title: 'Santechnikos gedimai: ką daryti' + brand, description: 'Kur užsukti vandenį ir ką daryti, kai bėga vanduo, užsikimšo kanalizacija, nešyla radiatorius ar nusilpo vandens srovė.', body: gedimai },
   { file: 'irengimas.html', title: 'Santechnikos įrengimas' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbai. Pažymėkite, ką norite įrengti, ir gaukite pasiūlymą pagal darbų sąrašą.', body: irengimas, ogImage: 'vonia-1200.webp' },
   { file: 'darbai.html', title: 'Santechnikos darbų pavyzdžiai' + brand, description: 'Vonios, virtuvės, šildymo ir vamzdynų darbų pavyzdžiai: kas buvo prieš darbus ir kas padaryta.', body: darbai, ogImage: 'dusas-1200.webp' },
-  { file: 'kaina.html', title: 'Santechniko darbų kaina' + brand, description: 'Nuo ko priklauso santechnikos darbų kaina, kas perka medžiagas ir kokios nuotraukos padeda greičiau gauti pasiūlymą.', body: kaina, ogImage: 'ciaupas-1200.webp' },
+  { file: 'kaina.html', title: 'Santechniko darbų kaina' + brand, description: 'Orientacinės santechnikos darbų kainos, nuo ko jos priklauso, kas perka medžiagas ir kokios nuotraukos padeda greičiau gauti pasiūlymą.', body: kaina, ogImage: 'ciaupas-1200.webp' },
   { file: 'kontaktai.html', title: 'Kontaktai' + brand, description: 'Santechnikos meistrų telefonas, el. paštas, darbo laikas ir aptarnaujama teritorija. Praneškite apie gedimą ar planuojamus darbus.', body: kontaktai, ogImage: 'tualetas-1200.webp' },
   { file: 'privatumo-politika.html', title: 'Privatumo politika' + brand, description: 'Kokius duomenis gauname, kai kreipiatės dėl santechnikos gedimo ar darbų, kam juos naudojame ir kiek laiko saugome.', body: privatumas },
   { file: '404.html', title: 'Puslapis nerastas' + brand, description: 'Šio puslapio nėra. Grįžkite į Santechnikos meistrų svetainės pradžią arba atsidarykite gedimų patarimus.', body: notFound, noindex: true },

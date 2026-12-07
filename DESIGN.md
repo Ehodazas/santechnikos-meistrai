@@ -27,6 +27,9 @@
 | Darbų sąrašas | pažymėti darbai kaupiasi ir patenka į įrengimo formą | sessionStorage | @work-list |
 | Įrengimo forma | išsamesnė, reikia bent vieno darbo arba aprašymo | mailto juodraštis + kopijavimas | @plan-form |
 | Darbų pavyzdžiai | 3 pradžioje, visi `darbai.html`; kiekvienas veda į tinkamą įrengimo skiltį | `src/works.mjs` [DEMO] | @works |
+| Paslaugos | 6 puslapiai: kada kreiptis, ką padarome, kainos, tinkama užklausa | `src/services.mjs` [DEMO] | @services |
+| Dažni klausimai | `apie.html`, `<details>` | `src/pages.mjs` [DEMO] | @faq |
+| Žinutės | „WhatsApp“ ir „Viber“ nuorodos kontaktuose ir poraštėje | `src/company.mjs` [DEMO] | @chat |
 | Navigacija | meniu, mobilus meniu, inkarai | – | @navigation |
 
 Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsiųstas“.
@@ -60,13 +63,13 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 | Sakinio žodis persirita, kitas žodis pasislenka į vietą | rodo, kas pasikeitė | pasirinkimas | WAAPI + FLIP | keičiasi iškart |
 | Nauja vieta atsidengia iš alkūnės kampo | vieta = nuotrauka | vietos pasirinkimas | WAAPI clip-path | keičiasi iškart |
 | Lapo spalva pereina skubu ↔ gali palaukti | skubumas | gedimo pasirinkimas | CSS transition (spalva) | iškart |
-| Pradinis: nuotrauka atsidengia iš kampo, lapas užslenka ant jos | supažindina su pora | įkėlimas, 1 kartą | CSS | statiška |
+| Pradinis: nuotrauka atsidengia iš kampo, lapas užslenka ant jos | supažindina su pora; nuotrauka tik nuo 900 px (našumas) | įkėlimas, 1 kartą | CSS | statiška |
 | Nuotraukų kampas užsiapvalina įslenkant | formos kalba | scroll-driven | CSS view() | galutinė forma |
 | Puslapių perėjimas: antraštė stovi, turinys keičiasi | tęstinumas | navigacija | @view-transition | none |
 | Darbas įsideda į sąrašą, kiti pasislenka | grįžtamasis ryšys | pažymėjimas | WAAPI FLIP | iškart |
 
 ## Pages
-- `index.html` – hero su rinkikliu; darbų pavyzdžiai; įrengimas ir kaina trumpai. `darbai.html` – 6 pavyzdžiai.
+- `index.html` – hero su rinkikliu; darbų pavyzdžiai; įrengimas ir kaina trumpai. `darbai.html` – 6 pavyzdžiai. `paslaugos.html` + 6 paslaugų puslapiai. `apie.html` – meistras, garantija, klausimai.
 - `gedimai.html` – užsukti vandenį, 5 gedimai, trumpa forma. `irengimas.html` – 4 sritys su darbais, sąrašas, forma.
 - `kaina.html` – nuo ko priklauso, medžiagos, terminai, įmonėms. `kontaktai.html`, `privatumo-politika.html`, `404.html`.
 - Šaltinis: `src/pages.mjs` + `src/layout.mjs` → `npm run build` → `v2/`. Įmonės duomenys: `src/company.mjs`.
@@ -76,3 +79,4 @@ Formos niekada nerodo „išsiųsta“: tik „laiškas paruoštas, dar neišsi�
 - 2026-12-06 – koncepcija fiksuota iš detalios užduoties, be antro eskizo.
 - 2026-12-06 – be DUK, atsiliepimų, 4 žingsnių: kartojasi registre.
 - 2026-12-07 – užsakovo prašymu: hero viename ekrane, darbų pavyzdžių skiltis [DEMO], šriftas Times New Roman.
+- 2026-12-07 – pagal konkurentų palyginimą pridėta: paslaugų puslapiai, kainos „nuo“, garantija, meistras, klausimai, žinutės. Visi faktai [DEMO]. Liko: tiesioginis formų siuntimas (reikia paslaugos paskyros), tikros nuotraukos, atsiliepimai (tik tikri).

@@ -14,11 +14,18 @@ export function pic(name, alt, sizes, { eager = false } = {}) {
 export const callBtn = (testid = '') =>
   `<a class="btn" href="tel:${c.phoneHref}"${testid ? ` data-testid="${testid}"` : ''}>Skambinti <span class="num">${c.phone}</span></a>`;
 
+export const chat = [
+  c.whatsapp && `<a class="link" href="https://wa.me/${c.whatsapp}" rel="noopener">Rašyti per „WhatsApp“</a>`,
+  c.viber && `<a class="link" href="viber://chat?number=${encodeURIComponent(c.viber)}">Rašyti per „Viber“</a>`,
+].filter(Boolean).join(' ');
+
 const nav = [
+  ['paslaugos.html', 'Paslaugos'],
   ['gedimai.html', 'Gedimai'],
   ['irengimas.html', 'Įrengimas'],
   ['darbai.html', 'Darbai'],
   ['kaina.html', 'Kaina'],
+  ['apie.html', 'Apie mus'],
   ['kontaktai.html', 'Kontaktai'],
 ];
 
@@ -65,6 +72,7 @@ ${body}
       <div>
         <p class="foot-q">Lengviau papasakoti balsu?</p>
         <p><a class="foot-tel" href="tel:${c.phoneHref}">${c.phone}</a>${demo}</p>
+        <div class="row">${chat}</div>
       </div>
       <dl>
         <div><dt>Dirbame</dt><dd>${c.hours}${demo}</dd></div>

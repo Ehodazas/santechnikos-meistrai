@@ -267,10 +267,10 @@ test.describe('nuorodos ir pločiai @navigation', () => {
     expect(seen.size).toBeGreaterThan(15);
   });
 
-  for (const w of [360, 390, 768, 1440]) {
+  for (const w of [360, 390, 768, 900, 1024, 1440]) {
     test(`${w}px: nėra horizontalaus slinkimo, taikiniai ≥44px`, async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop', 'plotis nustatomas teste');
-      test.setTimeout(60_000);
+      test.setTimeout(120_000);
       await page.setViewportSize({ width: w, height: 800 });
       for (const p of PAGES) {
         await page.goto(p || './');
@@ -282,6 +282,32 @@ test.describe('nuorodos ir pločiai @navigation', () => {
       }
     });
   }
+});
+
+test('paslaugos veda į savo puslapį, kainą ir tinkamą užklausą @services', async ({ page }) => {
+  await page.goto('paslaugos.html');
+  await expect(page.locator('.services a')).toHaveCount(6);
+  await page.getByRole('link', { name: /^Kanalizacijos atkimšimas/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kanalizacijos atkimšimas');
+  await expect(page.locator('.prices caption')).toContainText('[DEMO]');
+  await page.getByRole('link', { name: 'Pranešti apie užsikimšimą' }).click();
+  await expect(page.locator('#g-gedimas')).toHaveValue('uzsikimso');
+});
+
+test('klausimai atsidaro klaviatūra @faq', async ({ page }) => {
+  await page.goto('apie.html');
+  const q = page.getByTestId('faq').locator('details').first();
+  await expect(q.locator('p')).toBeHidden();
+  await q.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(q.locator('p')).toBeVisible();
+});
+
+test('„WhatsApp“ ir „Viber“ nuorodos veda į tą patį numerį @chat', async ({ page }) => {
+  await page.goto('kontaktai.html');
+  const main = page.locator('main');
+  await expect(main.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/37060000000');
+  await expect(main.getByRole('link', { name: /Viber/ })).toHaveAttribute('href', 'viber://chat?number=%2B37060000000');
 });
 
 test.describe('darbų pavyzdžiai @works', () => {

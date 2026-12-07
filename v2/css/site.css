@@ -37,7 +37,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; l
 h1 { font-size: clamp(2.5rem, 1.4rem + 4.2vw, 5rem); line-height: 1; letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.75rem, 1.25rem + 1.9vw, 3rem); }
 h3 { font-size: 1.5rem; }
-p, li, dd { text-wrap: pretty; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--jura); outline-offset: 3px; }
 .sheet:focus-within, .foot, .form-intro { --focus: currentColor; }
@@ -74,8 +73,8 @@ h2 .demo { font-size: 1rem; letter-spacing: 0; }
   @media (scripting: none) { .top nav { position: static; display: flex; flex-wrap: wrap; gap: 0 16px; padding: 0; box-shadow: none; } .top nav a { font: 500 1rem/1.2 var(--body); } .toggle { display: none; } .top { flex-wrap: wrap; } }
 }
 @media (min-width: 900px) {
-  .top { gap: clamp(20px, 2.6vw, 40px); }
-  .top nav { display: flex; gap: clamp(20px, 2.6vw, 40px); }
+  .top { gap: clamp(14px, 2.2vw, 36px); }
+  .top nav { display: flex; gap: clamp(14px, 2.2vw, 36px); font-size: clamp(1.0625rem, 0.9rem + 0.3vw, 1.1875rem); white-space: nowrap; }
   .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .logo span { max-width: none; }
   .toggle { display: none; }
@@ -118,6 +117,7 @@ legend { padding: 0; margin-bottom: 12px; font-weight: 500; }
 .roll > span { display: inline-block; }
 .roll > .out { position: absolute; left: 0; top: 0.08em; white-space: nowrap; }
 .sheet-do { display: grid; gap: 14px; }
+.step, .sheet .avoid { text-wrap: pretty; }
 .step { line-height: 1.35; }
 .sheet .avoid { display: none; margin-top: 8px; line-height: 1.35; }
 .sheet .btn { background: var(--cta); color: var(--on-cta); min-height: 50px; padding: 10px 20px; }
@@ -193,6 +193,72 @@ legend { padding: 0; margin-bottom: 12px; font-weight: 500; }
   .work-item .elbow { aspect-ratio: 4 / 3; }
   .work-item:nth-child(even) { grid-template-columns: 4fr 5fr; margin-left: calc(100% / 12); }
   .work-item:nth-child(even) .elbow { aspect-ratio: 4 / 5; max-height: 620px; width: 100%; }
+}
+
+/* ---------- Kas atvyks ---------- */
+.who { display: grid; gap: var(--s3); margin-top: var(--s6); padding: var(--s5) var(--gut); background: var(--glaz); border-top-right-radius: var(--elbow); }
+.who > h2 { padding-right: 15%; }
+.who-say { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.25; max-width: 24em; }
+.who-say .demo { font-size: 1rem; }
+.who dl, .ab-facts dl { display: grid; margin: var(--s3) 0 var(--s2); }
+.who dl > div, .ab-facts dl > div { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
+.who dt, .ab-facts dt { font-weight: 700; }
+@media (min-width: 600px) { .who dl { grid-template-columns: 1fr 1fr; column-gap: var(--s4); } }
+@media (min-width: 900px) { .who { grid-template-columns: 4fr 8fr; padding-block: clamp(64px, 7vw, 112px); } .who > h2 { padding: 0; } }
+
+
+/* ---------- Paslaugos ---------- */
+.services { padding: 0 var(--gut); }
+.services a { display: grid; gap: 4px; padding: 20px 0; border-top: 1.5px solid var(--jura); text-decoration: none; }
+.services li:last-child a { border-bottom: 1.5px solid var(--jura); }
+.services strong { font: 400 clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)/1.1 var(--display); letter-spacing: -0.015em; }
+.for-firms { display: grid; gap: var(--s2); justify-items: start; padding: var(--s6) var(--gut); }
+.for-firms p { max-width: 36em; }
+.service { display: grid; gap: var(--s4); padding: 0 var(--gut) var(--s6); }
+.sv-head { display: grid; gap: var(--s2); justify-items: start; }
+.sv-head h1 { font-size: clamp(2.4rem, 1.4rem + 3.9vw, 4.75rem); }
+.sv-photo { margin-inline: calc(var(--gut) * -1); aspect-ratio: 4 / 3; overflow: hidden; border-bottom-right-radius: var(--elbow); }
+.service h2 { margin-bottom: var(--s2); }
+.service section li { padding: 12px 0; border-top: 1px solid var(--line); }
+.service ol { margin: 0; padding-left: 1.2em; }
+.service ol li { padding-left: 6px; }
+.sv-note { padding: 24px 28px 28px; background: var(--glaz); border-bottom-right-radius: 56px; }
+.prices { width: 100%; border-collapse: collapse; }
+.prices caption { margin-bottom: 12px; text-align: left; font-weight: 700; }
+.prices th[scope=row], .prices td { padding: 12px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: top; }
+.prices td { padding-left: var(--s2); text-align: right; white-space: nowrap; font-weight: 700; }
+@media (min-width: 900px) {
+  .services a { grid-template-columns: 5fr 6fr; gap: var(--s4); align-items: baseline; padding: 26px 0; }
+  .for-firms { margin-left: calc((100% - 2 * var(--gut)) * 5 / 11 + 4px); }
+  .service { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s5) 24px; }
+  .sv-head { grid-column: 1 / 8; align-self: center; padding: var(--s3) var(--s3) var(--s3) 0; }
+  .sv-photo { grid-column: 8 / 13; margin-left: 0; aspect-ratio: 1 / 1; border-radius: 0 0 0 var(--elbow); }
+  .sv-when { grid-column: 1 / 6; }
+  .sv-does { grid-column: 7 / 13; }
+  .sv-note { grid-column: 1 / 6; align-self: start; }
+  .sv-price { grid-column: 7 / 13; }
+}
+
+/* ---------- Apie, klausimai ---------- */
+.about { display: grid; gap: var(--s4); }
+.ab-head { display: grid; gap: var(--s3); justify-items: start; padding: var(--s2) var(--gut) 0; }
+.ab-head p { max-width: 32em; }
+.ab-facts { padding: var(--s4) var(--gut); background: var(--jura); color: var(--porc); border-top-right-radius: var(--elbow); --line: #fffcf44d; }
+.ab-facts h2 { padding-right: 15%; }
+.faq { display: grid; gap: var(--s3); padding: var(--s6) var(--gut); }
+.faq details { border-top: 1.5px solid var(--jura); }
+.faq details:last-child { border-bottom: 1.5px solid var(--jura); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); min-height: 60px; padding: 10px 0; font-size: 1.375rem; line-height: 1.25; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+" / ""; font-size: 1.5em; line-height: 1; }
+.faq [open] > summary::after { content: "–" / ""; }
+.faq details p { max-width: 38em; padding-bottom: var(--s3); }
+@media (min-width: 900px) {
+  .about { grid-template-columns: 7fr 5fr; gap: 0; align-items: start; }
+  .ab-head { padding: clamp(24px, 5vh, 72px) var(--s5) 0 var(--gut); }
+  .ab-facts { padding: clamp(48px, 5vw, 80px) var(--gut) clamp(48px, 5vw, 80px) clamp(40px, 4vw, 64px); border-radius: 0 0 0 var(--elbow); }
+  .ab-facts h2 { padding: 0; }
+  .faq { grid-template-columns: 4fr 8fr; }
 }
 
 /* ---------- Gedimai ---------- */
@@ -316,6 +382,7 @@ textarea { resize: vertical; }
   .price > h1 { z-index: 1; }
   .price-photo { grid-area: 1 / 6 / 3 / 13; margin: 0; aspect-ratio: 3 / 2; }
   .price > .lead { grid-area: 2 / 1 / 3 / 6; align-self: end; padding: 0 var(--s4) 0 var(--gut); }
+  .price-list { grid-column: 4 / 12; }
   .factors { grid-column: 4 / 12; grid-template-columns: 1fr 1fr; gap: var(--s5) clamp(32px, 5vw, 88px); margin-top: var(--s4) !important; }
   .factors section:nth-child(even) { margin-top: var(--s5); }
   .factors section:nth-child(odd) { margin-bottom: 0; }
@@ -377,7 +444,7 @@ textarea { resize: vertical; }
 /* ---------- Judesys: viskas prasideda iš kampo, kaip vamzdžio alkūnė ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .hero-photo > picture:first-child { animation: open 1100ms var(--ease-in-out) both; }
+  @media (min-width: 900px) { .hero-photo > picture:first-child { animation: open 1100ms var(--ease-in-out) both; } }
   .sheet { animation: settle 1000ms var(--ease-out) 150ms both; }
   @keyframes open { from { clip-path: circle(62% at 0 100%); } to { clip-path: circle(150% at 0 100%); } }
   @keyframes settle { from { transform: translateY(18px); } }

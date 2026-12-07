@@ -45,6 +45,7 @@ if (hero) {
     fresh.animate([{ transform: 'translateY(125%)' }, { transform: 'none' }], { duration: 420, easing: INOUT });
   };
   const setSentence = (f, p) => {
+    if (words.place.lastElementChild.textContent === places[p].label && words.fault.lastElementChild.textContent === f.phrase) return; // nematuojame be reikalo
     const was = words.fault.getBoundingClientRect();
     roll(words.place, places[p].label);
     const is = words.fault.getBoundingClientRect();
