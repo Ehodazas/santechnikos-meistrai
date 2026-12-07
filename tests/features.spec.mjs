@@ -1,0 +1,308 @@
+// Funkcijų testai pagal DESIGN.md „Business functionality“.
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { faults, places, levels, sentence } from '../v2/js/faults.js';
+
+const { pages: PAGES } = JSON.parse(readFileSync('qa.config.json', 'utf8'));
+
+// mailto: sugaunam, kad testas neatidarytų pašto programos ir galėtume perskaityti laišką.
+const trapMail = async page => {
+  const mails = [];
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Network.enable');
+  cdp.on('Page.frameRequestedNavigation', e => e.url.startsWith('mailto:') && mails.push(e.url));
+  await cdp.send('Page.enable');
+  return mails;
+};
+const opt = (page, name, value) => page.locator(`input[name=${name}][value="${value}"]`);
+
+test.describe('sakinio rinkiklis @selector', () => {
+  test('kiekvienas gedimas ir vieta parodo savo sakinį, patarimą ir veiksmą', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    const answer = page.getByTestId('answer');
+    for (const f of faults) {
+      await opt(page, 'gedimas', f.id).check();
+      for (const id of Object.keys(places)) {
+        if (f.places.includes(id)) await expect(opt(page, 'vieta', id)).toBeVisible(); else await expect(opt(page, 'vieta', id)).toBeHidden();
+      }
+      for (const p of f.places) {
+        await opt(page, 'vieta', p).check();
+        await expect(page.getByTestId('sentence')).toHaveText(sentence(f, p));
+        await expect(answer.locator('[data-steps] li')).toHaveText([f.first[p], ...f.steps]);
+        await expect(answer).toContainText(levels[f.level].verdict);
+        await expect(page.locator('.hero-photo img').last()).toHaveAttribute('src', `img/${places[p].photo}-800.webp`);
+        const main = page.getByTestId('answer-main'), more = page.getByTestId('answer-more');
+        const form = `gedimai.html?gedimas=${f.id}&vieta=${p}#forma`;
+        if (f.level === 'skubu') { await expect(main).toHaveAttribute('href', /^tel:\+370/); await expect(more).toHaveAttribute('href', form); }
+        if (f.level === 'palauks') { await expect(main).toHaveAttribute('href', form); await expect(more).toHaveAttribute('href', /^tel:/); }
+        if (f.level === 'planas') await expect(main).toHaveAttribute('href', /^irengimas\.html#(vonia|virtuve|sildymas|vamzdynas)$/);
+      }
+    }
+  });
+
+  test('netinkama vieta pakeičiama tinkama', async ({ page }) => {
+    await page.goto('./');
+    await opt(page, 'vieta', 'kambaryje').check();
+    await opt(page, 'gedimas', 'uzsikimso').check();
+    await expect(page.getByTestId('sentence')).toContainText('Virtuvėje');
+    await expect(opt(page, 'vieta', 'virtuveje')).toBeChecked();
+  });
+
+  test('greitai perjungiant su animacija lieka paskutinis pasirinkimas', async ({ page }) => {
+    await page.goto('./');
+    for (const p of ['vonioje', 'tualete', 'kambaryje', 'kitur', 'vonioje']) await opt(page, 'vieta', p).check();
+    await expect(page.getByTestId('sentence')).toHaveText('Vonioje bėga vanduo');
+    await expect(page.locator('.hero-photo img').last()).toHaveAttribute('src', 'img/vonia-800.webp');
+    await expect(page.locator('.hero-photo picture')).toHaveCount(1);
+    await expect(page.locator('.hero-photo img')).toHaveAttribute('src', 'img/vonia-800.webp');
+  });
+
+  test('keičiant vietą mygtukai nepašoka', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [412, 768]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('./');
+      const height = () => page.getByTestId('sentence').evaluate(n => Math.round(n.getBoundingClientRect().height));
+      const before = await height();
+      for (const p of ['vonioje', 'tualete', 'kitur']) { await opt(page, 'vieta', p).check(); expect(await height()).toBe(before); }
+    }
+  });
+
+  test('klaviatūra, būsena nuorodoje ir perėjimas į užpildytą formą', async ({ page }) => {
+    await page.goto('./');
+    await opt(page, 'gedimas', 'bega').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByTestId('sentence')).toHaveText('Virtuvėje užsikimšo kanalizacija');
+    await page.reload();
+    await expect(page.getByTestId('sentence')).toHaveText('Virtuvėje užsikimšo kanalizacija');
+    await page.getByTestId('answer-more').click();
+    await expect(page.locator('#g-gedimas')).toHaveValue('uzsikimso');
+    await expect(page.locator('#g-vieta')).toHaveValue('virtuveje');
+  });
+
+  test('sugadinta nuoroda nieko nesulaužo', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto('./?gedimas=xx&vieta=toString');
+    await expect(page.getByTestId('sentence')).toHaveText('Virtuvėje bėga vanduo');
+    expect(errors).toEqual([]);
+  });
+});
+
+const fillFault = async page => {
+  await page.locator('#g-gedimas').selectOption('bega');
+  await page.locator('#g-vieta').selectOption('vonioje');
+  await page.getByLabel('Vardas').fill('Testas Testaitis');
+  await page.getByLabel('Telefono numeris').fill('+370 600 00000');
+  await page.getByLabel('Adresas').fill('Pavyzdžio g. 1, Vilnius');
+};
+
+test.describe('gedimo forma @fault-form', () => {
+  test('tuščia forma: lietuviškos klaidos, fokusas, laiškas neruošiamas', async ({ page }) => {
+    await page.goto('gedimai.html');
+    const mails = await trapMail(page);
+    await page.getByRole('button', { name: 'Paruošti laišką' }).click();
+    await expect(page.getByTestId('form-error').filter({ visible: true })).toHaveCount(6);
+    await expect(page.locator('#g-gedimas')).toBeFocused();
+    await expect(page.locator('#g-telefonas')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByTestId('form-ready')).toBeHidden();
+    expect(mails).toEqual([]);
+  });
+
+  test('blogas telefonas ir sutikimas', async ({ page }) => {
+    await page.goto('gedimai.html');
+    await fillFault(page);
+    await page.getByLabel('Telefono numeris').fill('abc123');
+    await page.getByRole('button', { name: 'Paruošti laišką' }).click();
+    await expect(page.locator('#g-telefonas-e')).toContainText('+370');
+    await expect(page.locator('#g-sutikimas-e')).toBeVisible();
+    await page.getByLabel('Telefono numeris').fill('860000000');
+    await expect(page.locator('#g-telefonas-e')).toBeHidden();
+  });
+
+  test('paruošia teisingą laišką ir nesako, kad išsiųsta', async ({ page }) => {
+    await page.goto('gedimai.html');
+    const posts = [];
+    page.on('request', r => r.method() !== 'GET' && posts.push(r.url()));
+    const mails = await trapMail(page);
+    await fillFault(page);
+    await page.getByTestId('consent').check();
+    await page.getByRole('button', { name: 'Paruošti laišką' }).click();
+    const ready = page.getByTestId('form-ready');
+    await expect(ready).toContainText('dar neišsiųstas');
+    await expect(page.getByTestId('mail-text')).toContainText('Gedimas: Bėga vanduo');
+    await expect(page.getByTestId('mail-text')).toContainText('Vieta: Vonioje');
+    await expect.poll(() => mails.length).toBe(1);
+    const mail = new URL(mails[0]);
+    expect(mail.pathname).toBe('info@jusu-imone.lt');
+    expect(mail.searchParams.get('subject')).toBe('Gedimas: Bėga vanduo, Pavyzdžio g. 1, Vilnius');
+    expect(mail.searchParams.get('body')).toContain('Telefonas: +370 600 00000');
+    expect(posts).toEqual([]);
+    await page.getByRole('button', { name: 'Taisyti užklausą' }).click();
+    await expect(page.getByLabel('Vardas')).toHaveValue('Testas Testaitis');
+  });
+
+  test('„Pranešti apie šį gedimą“ užpildo formą', async ({ page }) => {
+    await page.goto('gedimai.html');
+    await page.locator('#nesyla').getByRole('link', { name: 'Pranešti apie šį gedimą' }).click();
+    await expect(page.locator('#g-gedimas')).toHaveValue('nesyla');
+    await expect(page.locator('#g-vieta')).toBeFocused();
+  });
+
+  test('kopijavimas', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('gedimai.html');
+    await fillFault(page);
+    await page.getByTestId('consent').check();
+    await page.getByRole('button', { name: 'Paruošti laišką' }).click();
+    await page.getByRole('button', { name: 'Kopijuoti tekstą' }).click();
+    await expect(page.getByRole('button', { name: 'Nukopijuota' })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Vardas: Testas Testaitis');
+  });
+});
+
+test.describe('darbų sąrašas @work-list', () => {
+  test('pažymėti darbai kaupiasi, išlieka perkrovus ir patenka į formą', async ({ page, isMobile }) => {
+    await page.goto('irengimas.html');
+    await page.getByRole('checkbox', { name: 'Pakabinamas klozetas su rėmu' }).check();
+    await page.getByRole('checkbox', { name: 'Vandens filtras' }).check();
+    await expect(page.getByTestId('chosen')).toHaveText('Pakabinamas klozetas su rėmu, Vandens filtras');
+    if (isMobile) {
+      await expect(page.getByTestId('list-bar')).toContainText('2 darbai sąraše');
+    } else {
+      await expect(page.getByTestId('work-list').locator('li')).toHaveCount(2);
+    }
+    await page.reload();
+    await expect(page.getByRole('checkbox', { name: 'Vandens filtras' })).toBeChecked();
+    if (!isMobile) {
+      await page.getByRole('button', { name: 'Išimti: Vandens filtras' }).click();
+      await expect(page.getByRole('checkbox', { name: 'Vandens filtras' })).not.toBeChecked();
+      await expect(page.getByTestId('work-list').locator('li')).toHaveCount(1);
+    }
+    await page.getByRole('checkbox', { name: 'Pakabinamas klozetas su rėmu' }).uncheck();
+    if (isMobile) await page.getByRole('checkbox', { name: 'Vandens filtras' }).uncheck();
+    await expect(page.getByTestId('chosen')).toContainText('Nepažymėta');
+    await expect(page.getByTestId('list-bar')).toBeHidden();
+  });
+
+  test('apatinė juosta nuveda į formą ir jos nedengia', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'tik telefone');
+    await page.goto('irengimas.html');
+    await page.getByLabel('Gyvatukas').check();
+    await page.getByTestId('list-bar').click();
+    await expect(page.locator('#forma h2')).toBeInViewport();
+    await expect(page.getByTestId('list-bar')).toBeHidden();
+  });
+});
+
+const fillPlan = async page => {
+  await page.locator('#i-etapas').selectOption({ index: 2 });
+  await page.getByLabel('Vardas').fill('Testas');
+  await page.getByLabel('Telefono numeris').fill('+37060000000');
+  await page.getByLabel('Vietovė').fill('Nemenčinė');
+  await page.getByTestId('consent').check();
+};
+
+test.describe('įrengimo forma @plan-form', () => {
+  test('reikia darbo arba aprašymo; el. paštas tikrinamas tik įrašytas', async ({ page }) => {
+    await page.goto('irengimas.html');
+    await fillPlan(page);
+    await page.getByLabel('El. paštas').fill('neteisingas@');
+    await page.getByRole('button', { name: 'Paruošti laišką' }).click();
+    await expect(page.locator('#i-aprasymas-e')).toContainText('bent vieną darbą');
+    await expect(page.locator('#i-pastas-e')).toBeVisible();
+    await expect(page.getByTestId('form-ready')).toBeHidden();
+  });
+
+  test('laiške yra darbai ir objekto duomenys', async ({ page }) => {
+    await page.goto('irengimas.html');
+    const mails = await trapMail(page);
+    await page.getByLabel('Grindinis šildymas').check();
+    await fillPlan(page);
+    await page.getByLabel('Namas', { exact: true }).check();
+    await page.getByRole('button', { name: 'Paruošti laišką' }).click();
+    await expect(page.getByTestId('form-ready')).toContainText('dar neišsiųstas');
+    const t = page.getByTestId('mail-text');
+    for (const s of ['Darbai: Grindinis šildymas', 'Objektas: Namas', 'Būklė: Sienos atidengtos', 'Vietovė: Nemenčinė']) await expect(t).toContainText(s);
+    await expect(t).not.toContainText('El. paštas');
+    await expect.poll(() => mails.length).toBe(1);
+  });
+});
+
+test.describe('nuorodos ir pločiai @navigation', () => {
+  test('visos vidinės nuorodos ir inkarai veikia', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'užtenka vieno projekto');
+    const seen = new Map();
+    for (const p of PAGES) {
+      await page.goto(p || './');
+      for (const h of await page.locator('a[href]').evaluateAll(as => as.map(a => a.href))) if (h.startsWith('http://127')) seen.set(h, p);
+    }
+    for (const [h, from] of seen) {
+      const u = new URL(h);
+      const res = await page.request.get(u.origin + u.pathname);
+      expect(res.status(), `${from} → ${h}`).toBe(200);
+      if (u.hash) expect(await res.text(), `${from} → ${h}`).toContain(`id="${u.hash.slice(1)}"`);
+    }
+    expect(seen.size).toBeGreaterThan(15);
+  });
+
+  for (const w of [360, 390, 768, 1440]) {
+    test(`${w}px: nėra horizontalaus slinkimo, taikiniai ≥44px`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'plotis nustatomas teste');
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width: w, height: 800 });
+      for (const p of PAGES) {
+        await page.goto(p || './');
+        const r = await page.evaluate(() => ({
+          over: document.documentElement.scrollWidth - innerWidth,
+          small: [...document.querySelectorAll('.btn, .link, .opt, .work-opt, .toggle, .top-call, summary, select')].filter(e => e.checkVisibility() && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 80)),
+        }));
+        expect(r, `/${p}`).toEqual({ over: 0, small: [] });
+      }
+    });
+  }
+});
+
+test.describe('judesys @reduced-motion', () => {
+  const scrollThrough = page => page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += Math.round(innerHeight * 0.6)) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 100)); }
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  for (const path of ['', 'irengimas.html']) {
+    test(`/${path}: sumažintas judesys – niekas nejuda, viskas matoma`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path || './');
+      const running = () => page.evaluate(() => document.getAnimations()
+        .filter(a => a.effect.getKeyframes().some(k => ['transform', 'clipPath', 'borderRadius'].some(p => k[p] && k[p] !== 'none')))
+        .map(a => a.effect.target?.className));
+      expect(await running()).toEqual([]);
+      if (path === '') { await opt(page, 'gedimas', 'nesyla').check(); } else { await page.getByLabel('Vonia', { exact: true }).check(); }
+      expect(await running()).toEqual([]);
+      await scrollThrough(page);
+      const hidden = await page.locator('[data-animate]').evaluateAll(els => els.filter(e => getComputedStyle(e).opacity !== '1' || getComputedStyle(e).visibility === 'hidden').length);
+      expect(hidden).toBe(0);
+    });
+
+    test(`/${path}: animacijos nestumdo maketo (CLS < 0.1)`, async ({ page }) => {
+      await page.addInitScript(() => {
+        window.__cls = 0;
+        new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+      });
+      await page.goto(path || './');
+      await scrollThrough(page);
+      expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
+    });
+  }
+
+  test('su judesiu: žodis persirita, nuotrauka atsidengia', async ({ page }) => {
+    await page.goto('./');
+    await page.waitForTimeout(1300);
+    await opt(page, 'vieta', 'vonioje').check();
+    await expect.poll(() => page.evaluate(() => document.getAnimations().some(a => a.effect.getKeyframes().some(k => k.clipPath?.startsWith('circle')) && a.playState === 'running'))).toBe(true);
+    await expect(page.locator('.hero-photo picture')).toHaveCount(1);
+    await expect(page.locator('.roll .out')).toHaveCount(0);
+  });
+});
